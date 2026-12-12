@@ -151,6 +151,7 @@
 .flow-unlock p { margin-bottom: 84px; }
 .flow-signout, .flow-complete { padding: 86px 5px 0; }
 .flow-signout p { margin-bottom: 32px; }
+.classic .flow-signout { margin-top: 114px; padding: 39px 20px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
 .flow-complete .flow-mark, .flow-signout .flow-mark { width: 73px; height: 73px; }
 .flow-complete .flow-mark { color: #196c4f; background: #dceddf; }
 .flow-complete .flow-note { margin: 12px 12px 26px; }
@@ -305,44 +306,115 @@
 .flow-alert p { margin: 5px 0; }
 .flow-alert > strong { display: block; font-size: 34px; letter-spacing: -1px; margin-top: 20px; }
 
+/* Shared quick actions */
+.flow-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+.flow-tiles button {
+  position: relative; padding: 15px; border-radius: var(--radius); min-height: 88px;
+  background: var(--panel); display: flex; flex-direction: column; align-items: start; justify-content: space-between;
+  font: 700 14px/1.3 var(--heading); text-align: left; gap: 9px;
+}
+.flow-tiles button svg:last-child { position: absolute; top: 16px; right: 14px; opacity: .6; }
+.flow-screen-47 .ui-row { padding-block: 12px; }
+.flow-screen-47 .flow-panel { padding-block: 9px; }
+
 /* Horizon puts the image first and uses a continuous navy surface for financial summaries. */
 .horizon .flow-page { --flow-button: 20px; }
 .horizon .flow-welcome-img, .horizon .flow-authbar {
-  background: linear-gradient(#0e183270, transparent 62%), url("assets/about/horizon.png") 78% center / cover;
+  background: linear-gradient(#0e183299, transparent 62%), url("assets/about/harbor.jpg") 70% center / cover;
   margin: -8px -20px 0;
   border-radius: 0 0 35px 35px;
 }
-.horizon .flow-welcome-img { height: 450px; }
+.horizon .flow-welcome-img {
+  height: 622px; background-image: linear-gradient(#0e183299,transparent 29%,#09163222 42%,#091632f7 93%), url("assets/about/harbor.jpg");
+}
 .horizon .flow-welcome-img .flow-logo { top: 26px; left: 26px; background: none; padding: 0; }
-.horizon .flow-authbar { color: white; height: 173px; align-items: flex-start; padding: 13px 16px; }
+.horizon .flow-authbar { color: white; height: 255px; align-items: flex-start; padding: 13px 16px; }
 .horizon .flow-authbar button { color: white; }
 .horizon .flow-authbar .flow-logo { margin-top: 6px; }
-.horizon .flow-screen-50 .flow-authbar { background: none; height: auto; }
-.horizon .flow-screen-50 .flow-authbar button { color: var(--ink); }
-.horizon .flow-intro { padding: 25px 7px 0; }
-.horizon .flow-access { position: relative; background: var(--panel); border-radius: 24px; padding: 22px; margin: -32px 0 14px; box-shadow: 0 4px 16px #111d3810; }
+.horizon .flow-screen-50 .flow-authbar { height: 381px; }
+.horizon .flow-intro { position: relative; padding: 0 7px; margin-top: -207px; }
+.horizon .flow-intro .flow-label { color: #f8dbab; }
+.horizon .flow-intro .flow-title { color: #fff; font-size: 36px; }
+.horizon .flow-intro p { color: #f5f6fa; margin-bottom: 31px; font-size: 19px; }
+.horizon .flow-intro .ui-action { background: #e4c897; color: #122043; min-height: 56px; }
+.horizon .flow-intro .flow-link { margin-top: 16px; }
+.horizon .flow-access, .horizon .flow-unlock, .horizon .flow-signout, .horizon .flow-complete {
+  position: relative; background: var(--panel); border-radius: 24px; padding: 22px;
+  margin: -48px 0 14px; box-shadow: 0 7px 23px #111d3811;
+}
+.horizon .flow-unlock { padding-top: 46px; margin-top: -90px; }
+.horizon .flow-finger { width: 90px; height: 90px; margin-bottom: 32px; }
+.horizon .flow-unlock .flow-title { font-size: 25px; }
+.horizon .flow-unlock p { margin-bottom: 21px; }
 .horizon .flow-access .flow-mark { display: none; }
 .horizon .flow-access .flow-title { margin-top: 4px; }
 .horizon .flow-guest-tip { background: transparent; border: 0; }
 .horizon .flow-code { gap: 5px; }
 .horizon .flow-code span { height: 52px; }
-.horizon .flow-road { margin: -8px -20px 12px; border-radius: 0 0 26px 26px; height: 127px; }
+.horizon .flow-road { position: relative; margin: -8px -20px 0; height: 151px; border-radius: 0; }
+.horizon .flow-road span {
+  position: absolute; inset: auto 0 0; padding: 35px 20px 0; font-size: 16px; color: #fff;
+  background: linear-gradient(transparent,#182751);
+}
 .horizon .flow-estimate { padding: 20px 20px 36px; margin: 0 0 -19px; border-radius: 23px 23px 0 0; }
-.horizon .flow-screen-33 .flow-estimate { padding-block: 12px 30px; }
+.horizon .flow-screen-33 .flow-estimate { padding-block: 6px 39px; margin: 0 -20px -29px; background: #182751; border-radius: 0 0 24px 24px; }
+.horizon .flow-screen-33 .flow-estimate .flow-label { float: right; width: 93px; padding-top: 9px; line-height: 1.4; text-align: right; }
+.horizon .flow-screen-33 .flow-estimate > span { color: #e4cb9f; }
+.horizon .flow-screen-33 > .flow-note { margin: 9px 0 0; text-align: center; }
 .horizon .flow-controls { position: relative; padding: 17px 20px; }
 .horizon .flow-screen-33 .flow-controls { padding-block: 12px; }
+.horizon .flow-steps {
+  margin: -8px -20px 18px; padding: 109px 20px 22px; border-radius: 0 0 23px 23px;
+  background: linear-gradient(transparent,#0e1832ea), url("assets/about/coupe.png") center / cover;
+}
+.horizon .flow-step { color: white; font-size: 16px; }
+.horizon .flow-progress { margin-bottom: 0; }
+.horizon .flow-progress i { background: #ffffff50; }
+.horizon .flow-progress i.is-done { background: #f4d09a; }
+.horizon .flow-screen-37 .flow-steps { padding: 62px 20px 16px; margin-bottom: 12px; }
+.horizon .flow-screen-37 .flow-progress { margin-bottom: 0; }
+.horizon .flow-screen-37 .flow-panel { padding-block: 9px; }
+.horizon .flow-fields { padding: 1px 16px 1px; background: var(--panel); border-radius: 22px; margin: 0 0 14px; }
+.horizon .flow-field { margin: 15px 0; }
+.horizon .flow-field > div { background: var(--bg); padding-block: 10px; border-radius: 12px; }
+.horizon .flow-screen-34 .flow-steps { margin-bottom: -14px; padding-bottom: 33px; }
+.horizon .flow-screen-34 .flow-fields { position: relative; }
+.horizon .flow-screen-35 .flow-steps { padding-top: 90px; }
+.horizon .flow-screen-35 .flow-range { margin-bottom: 4px; }
+.horizon .flow-success-art, .horizon .flow-exit-art {
+  height: 239px; margin: -8px -20px 0; background: url("assets/about/coupe.png") center / cover; border-radius: 0 0 28px 28px;
+}
+.horizon .flow-exit-art { height: 310px; background-image: url("assets/about/harbor.jpg"); }
+.horizon .flow-complete .flow-mark { margin-top: -52px; border: 5px solid var(--panel); }
+.horizon .flow-complete .flow-note { margin: 12px 0 17px; }
 .horizon .flow-person, .horizon .flow-ask {
-  background: linear-gradient(85deg, #0e1832f7 8%, #18275188), url("assets/about/horizon.png") center 62% / cover;
+  background: linear-gradient(85deg, #0e1832da 8%, #18275138), url("assets/about/harbor.jpg") center 62% / cover;
   color: #fff;
   border-radius: 22px;
   padding: 30px 20px;
 }
-.horizon .flow-ask { text-align: left; margin-bottom: 15px; }
+.horizon .flow-chat { padding-top: 0; }
+.horizon .flow-ask {
+  text-align: left; margin: -8px -20px -18px; position: relative; padding: 52px 25px 52px; border-radius: 0 0 27px 27px;
+  background-image: linear-gradient(65deg,#0e1832ed 5%,#13244942),url("assets/about/advisor.jpg");
+}
+.horizon .flow-chat .ui-row { position: relative; }
 .horizon .flow-ask .flow-mark { background: #ffffff20; color: #eddbbb; }
 .horizon .flow-ask .flow-title { color: white; }
 .horizon .flow-ask p { margin: 10px 0 0; color: #e3e8f3; }
-.horizon .flow-message { background: var(--flow-note); color: var(--ink); }
-.horizon .flow-unlock { background: radial-gradient(ellipse at center 33%, var(--flow-note), transparent 45%); }
+.horizon .flow-message, .horizon .flow-source-heading {
+  margin: -8px -20px -20px; min-height: 179px; padding: 67px 26px 49px;
+  color: white; font: 700 23px/1.27 var(--heading); max-width: none; border-radius: 0 0 28px 28px;
+  background: linear-gradient(15deg,#0e1832ee,#18275124),url("assets/about/advisor.jpg") center / cover;
+}
+.horizon .flow-response { background: var(--panel); border-radius: 20px; padding: 18px 20px 8px; }
+.horizon .flow-response .ui-row { background: var(--bg); padding-block: 9px; margin-bottom: 0; }
+.horizon .flow-response p { line-height: 1.38; }
+.horizon .flow-source-heading { padding: 80px 24px 20px; margin-bottom: 20px; }
+.horizon .flow-source-heading .flow-mark { display: none; }
+.horizon .flow-source-heading .flow-label { color: #ffdfab; }
+.horizon .flow-source-heading .flow-title { color: white; margin-top: 6px; width: 250px; }
+.horizon .flow-source-heading p { color: #e9eaf0; font-family: var(--body); font-weight: 400; margin-bottom: 0; }
 .horizon .flow-reference { background: var(--flow-note); }
 .horizon .flow-voice { padding-top: 27px; }
 .horizon .flow-wave {
@@ -353,21 +425,90 @@
 }
 .horizon .flow-wave i { background: #f3dcad; }
 .horizon .flow-wave i:nth-child(3n) { background: white; }
-.horizon .flow-screen-46 .flow-person, .horizon .flow-screen-57 .flow-person { padding-block: 20px; }
+.horizon .flow-screen-46 .flow-person, .horizon .flow-screen-57 .flow-person, .horizon .flow-screen-47 .flow-person {
+  margin: -8px -20px -22px; padding: 45px 23px 56px; border-radius: 0 0 27px 27px;
+}
+.horizon .flow-screen-47 .flow-person { margin-bottom: 0; padding-block: 36px; }
+.horizon .flow-float { padding: 9px; border-radius: 21px; background: var(--panel); margin-bottom: 18px; box-shadow: 0 5px 18px #0e183213; }
+.horizon .flow-float .flow-tiles { grid-template-columns: repeat(3,1fr); gap: 0; }
+.horizon .flow-float button { padding: 10px 4px; align-items: center; min-height: 68px; gap: 7px; font-size: 13px; }
+.horizon .flow-float button svg:last-child { display: none; }
+.horizon .flow-float button svg:first-child { color: var(--accent); }
+.horizon .flow-float button + button { border-radius: 0; border-left: 1px solid var(--line); }
+.horizon .flow-screen-46 .ui-row[data-go="52"] { background: var(--flow-note); }
+.horizon .flow-screen-57 .ui-action { width: 90%; margin-inline: auto; }
+.horizon .flow-screen-57 .flow-tiles button { background: var(--flow-note); }
+.horizon .flow-screen-57 .flow-tiles button:nth-child(2), .horizon .flow-screen-57 .flow-tiles button:nth-child(3) {
+  background: linear-gradient(25deg,#0d1935dc,#12204552), url("assets/about/coupe.png") center/cover; color: #fff;
+}
+.horizon .flow-screen-57 .flow-tiles button:nth-child(2) { background-image: linear-gradient(25deg,#0d1935dc,#12204552),url("assets/about/markets.jpg"); }
+.horizon .flow-appearance button { flex-direction: row; height: 55px; }
+.horizon .flow-priority {
+  background: var(--panel); border-radius: 23px; box-shadow: 0 4px 19px #0e183211;
+  padding: 15px 17px 4px; position: relative;
+}
+.horizon .flow-priority .flow-urgent { background: var(--danger-bg); border-radius: 16px; padding: 16px 12px; margin-bottom: 4px; }
+.horizon .flow-priority .flow-urgent + .flow-notice { border: 0; padding-inline: 11px; }
+.horizon .flow-timeline .flow-notice { gap: 15px; }
+.horizon .flow-timeline .flow-mark { width: 71px; height: 58px; border-radius: 14px; }
+.horizon .flow-timeline [data-go="51"] .flow-mark { background: url("assets/about/markets.jpg") center / cover; }
+.horizon .flow-timeline [data-go="33"] .flow-mark { background: url("assets/about/coupe.png") center / cover; }
+.horizon .flow-timeline :is([data-go="51"],[data-go="33"]) .flow-mark svg { display: none; }
+.horizon .flow-alert, .horizon .flow-screen-45 .flow-panel:first-child {
+  margin: -8px -20px 22px; border-radius: 0 0 28px 28px; border: 0;
+  background: linear-gradient(55deg,#0e1832fa 12%,#12204560),url("assets/about/harbor.jpg") center / cover;
+  color: #fff; padding: 32px 24px;
+}
+.horizon .flow-alert .flow-label, .horizon .flow-fixed .flow-label, .horizon .flow-fixed svg { color: #f8d4a5; }
+.horizon .flow-alert .flow-title, .horizon .flow-alert p, .horizon .flow-fixed p { color: white; }
+.horizon .flow-fixed .flow-label { margin-bottom: 5px; }
+.horizon .flow-alert .flow-mark { color: #8e2626; background: #f9e0d6; }
+.horizon .flow-alert > strong { font-size: 37px; }
 
 /* Prism groups details around the figures and uses dividers in place of extra cards. */
-.prism .flow-page { --flow-button: 10px; }
-.prism .flow-welcome-img { height: 380px; margin: 14px 0 0; border-radius: 160px 160px 15px 15px; background-image: linear-gradient(transparent 60%, #101e3d55), url("assets/about/why-afc.jpg"); }
-.prism .flow-welcome-img .flow-logo { top: auto; bottom: 18px; left: 18px; border-radius: 10px; }
-.prism .flow-intro { padding-top: 42px; }
-.prism .flow-intro .flow-title { font-size: 35px; }
+.prism .flow-page { --flow-button: 10px; --flow-sky: #a9daff; --flow-blue: #225598; --flow-ice: #daecff; }
+.prism.dark .flow-page { --flow-blue: #abd3ff; --flow-ice: #203a5e; }
+.prism .flow-lead {
+  display: flex; gap: 8px; align-items: center; font: 700 13px/1.35 var(--heading);
+  color: var(--flow-blue); letter-spacing: -.15px;
+}
+.prism .flow-tiles button { background: var(--panel); border: 1px solid var(--line); }
+.prism .flow-tiles button:first-child { background: var(--flow-ice); border-color: transparent; }
+.prism .flow-tiles button svg:first-child { color: var(--flow-blue); }
+.prism .flow-entry .flow-logo { margin: 15px 0 32px; }
+.prism .flow-entry .flow-title { font-size: 37px; letter-spacing: -1.65px; }
+.prism .flow-entry p { font-size: 19px; margin-top: 8px; }
+.prism .flow-entry-art {
+  position: relative; height: 285px; margin: 25px 0 23px;
+  background: url("assets/about/towers.jpg") center / cover; border-radius: 12px; overflow: hidden;
+}
+.prism .flow-entry-art i { position: absolute; bottom: 0; right: 0; height: 76px; width: 76px; background: var(--flow-sky); }
+.prism .flow-entry-art i:nth-child(2) { right: 76px; background: #182751d9; border-top-left-radius: 100%; }
+.prism .flow-entry-art i:nth-child(3) { bottom: 76px; background: #f2d7aa; border-top-left-radius: 100%; }
+.prism .flow-entry .flow-tiles { margin-top: 10px; }
+.prism .flow-entry-actions { display: grid; grid-template-columns: 1.25fr 1fr; gap: 9px; margin-top: 25px; }
+.prism .flow-entry-actions > .flow-link {
+  margin: 0; width: 100%; background: var(--panel); color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--flow-button);
+}
 .prism .flow-title { letter-spacing: -1.1px; }
-.prism .flow-access .flow-title, .prism .flow-ask .flow-title { font-size: 32px; }
-.prism .flow-access { margin-top: 42px; text-align: center; }
+.prism .flow-access .flow-title, .prism .flow-scan .flow-title, .prism .flow-screen-39 .flow-title { font-size: 34px; }
+.prism .flow-access { margin: 70px 0 51px; }
+.prism .flow-access .flow-title, .prism .flow-scan .flow-title { margin-top: 14px; }
+.prism .flow-access p:not(.flow-note,.flow-error) { font-size: 18px; }
+.prism .flow-access .flow-field, .prism .flow-code {
+  margin-top: 37px; padding: 21px; border-radius: 16px; color: #fff; background:
+    linear-gradient(135deg,transparent 63%,#ffffff08 63% 75%,transparent 75%),
+    linear-gradient(45deg,transparent 72%,#ffffff09 72%),linear-gradient(105deg,#132146,#244479);
+}
+.prism .flow-access .flow-field > span { color: #bedffc; }
+.prism .flow-access .flow-field > div { color: #fff; font: 700 18px var(--heading); border: 0; padding-bottom: 2px; }
+.prism .flow-access .flow-field svg { color: #e4cb9f; }
 .prism .flow-field { text-align: left; }
 .prism .flow-field > div { border: 0; border-bottom: 1px solid var(--sub); background: transparent; padding: 6px 0 12px; border-radius: 0; }
-.prism .flow-code span { border: 0; border-bottom: 2px solid var(--line); background: transparent; border-radius: 0; font-size: 29px; }
-.prism .flow-code.flow-error span { border-color: var(--flow-warning); }
+.prism .flow-code { margin-top: 21px; padding-block: 13px 25px; gap: 10px; }
+.prism .flow-code span { border: 0; border-bottom: 2px solid var(--flow-sky); color: white; background: transparent; border-radius: 0; font-size: 29px; }
+.prism .flow-code.flow-error span { border-color: #ffadb3; }
 .prism .flow-panel, .prism .flow-controls, .prism .flow-guest-tip {
   padding: 12px 1px;
   border: 0;
@@ -383,17 +524,144 @@
 }
 .prism .flow-estimate > span, .prism .flow-person small { color: var(--sub); }
 .prism .flow-estimate strong { font-size: 42px; }
-.prism .flow-estimate .flow-label { color: var(--accent); }
+.prism .flow-estimate .flow-label { color: var(--flow-blue); }
 .prism .flow-person strong { font-size: 24px; letter-spacing: -.7px; }
 .prism .flow-person > span { border-radius: 14px; width: 60px; height: 60px; background: var(--flow-primary); color: var(--flow-on-primary); }
-.prism .flow-ask { text-align: start; padding: 12px 0 19px; }
-.prism .flow-ask p { margin-left: 0; }
+.prism .flow-scan { margin-top: 49px; }
+.prism .flow-scan > button:first-of-type {
+  display: grid; place-items: center; width: 100%; height: 271px;
+  border-radius: 20px; color: var(--flow-sky);
+  background: repeating-radial-gradient(circle at center, transparent 0 24px,#93c8ff1a 25px 26px),#13234b;
+}
+.prism .flow-scan > button i {
+  width: 148px; height: 148px; border-radius: 25px; display: grid; place-items: center;
+  background: #112247; border: 1px solid #98d2ff73; box-shadow: 0 0 48px #7cb9ff33;
+}
+.prism .flow-scan > .flow-link { width: 100%; margin-top: 10px; }
+.prism .flow-signout { text-align: left; padding: 59px 0 0; }
+.prism .flow-signout .flow-person {
+  margin-bottom: 48px; padding: 32px 20px; color: #fff; min-height: 167px;
+  background: linear-gradient(135deg,transparent 54%,#ffffff0a 54% 67%,transparent 67%),linear-gradient(35deg,transparent 66%,#ffffff0a 66%),#182751;
+}
+.prism .flow-signout .flow-person small { color: #dfeefd; }
+.prism .flow-signout .flow-person > span { background: var(--flow-sky); color: #182751; }
+.prism .flow-signout .flow-title { font-size: 34px; }
+.prism .flow-meter {
+  display: flex; gap: 14px; align-items: center; color: #fff; padding: 16px; border-radius: 14px;
+  background: linear-gradient(135deg,transparent 68%,#ffffff08 68% 80%,transparent 80%),#182751; margin-bottom: 20px;
+}
+.prism .flow-meter > span, .prism .flow-share {
+  width: 54px; height: 54px; padding: 4px; border-radius: 100%;
+  background: conic-gradient(var(--flow-sky) var(--progress), #40537d 0);
+}
+.prism .flow-meter b, .prism .flow-share > span {
+  display: grid; place-content: center; width: 100%; height: 100%; border-radius: 100%;
+  background: #182751; font-size: 14px; text-align: center;
+}
+.prism .flow-meter .flow-label { color: #aed7fa; letter-spacing: .8px; }
+.prism .flow-meter strong { display: block; margin-top: 3px; }
+.prism .flow-meter svg { margin-left: auto; color: #eedaba; }
+.prism .flow-share {
+  float: right; width: 94px; height: 94px; padding: 9px;
+  background: conic-gradient(#bf9e68 var(--share),var(--flow-blue) 0);
+}
+.prism .flow-share > span { background: var(--bg); line-height: 1.15; color: var(--sub); }
+.prism .flow-share b { color: var(--ink); font-size: 21px; }
+.prism .flow-calculator .flow-controls { padding-block: 15px 0; }
+.prism .flow-screen-33 .flow-lead { margin: 5px 0 16px; }
+.prism .flow-screen-33 .flow-pair { margin-bottom: 11px; }
+.prism .flow-screen-33 .flow-estimate { padding-block: 4px 18px; }
+.prism .flow-screen-33 > .flow-note { margin: 9px 0 0; text-align: center; }
+.prism .flow-range span span { font-size: 16px; }
+.prism .flow-range input { accent-color: var(--flow-blue); }
+.prism .flow-fields { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin: 12px 0 20px; }
+.prism .flow-fields > p, .prism .flow-screen-34 .flow-field:nth-child(-n+3) { grid-column: span 2; }
+.prism .flow-fields > p { margin: 0 0 8px; }
+.prism .flow-fields .flow-field { background: var(--panel); padding: 14px; margin: 0; border-radius: 11px; }
+.prism .flow-fields .flow-field > div { border: 0; padding: 4px 0 0; font-size: 16px; }
+.prism .flow-fields .flow-field svg { color: var(--flow-blue); }
+.prism .flow-screen-35 .flow-field > div { font: 700 15px var(--heading); }
+.prism .flow-screen-35 .flow-field:last-child svg { display: none; }
+.prism .flow-screen-35 .flow-pair, .prism .flow-dates .flow-pair { padding: 18px 14px; background: var(--flow-ice); border-radius: 10px; }
+.prism .flow-screen-35 .flow-pair b { font-size: 22px; }
+.prism .flow-screen-37 .flow-panel { padding: 12px 2px 8px; margin-bottom: 7px; }
+.prism .flow-screen-37 .flow-edit strong { font-size: 17px; }
+.prism .flow-screen-37 .flow-panel > .flow-pair:not(.flow-edit) {
+  display: inline-flex; flex-direction: column; align-items: start; width: 50%; gap: 3px;
+}
+.prism .flow-complete { padding: 48px 0 0; text-align: left; }
+.prism .flow-complete .flow-title { font-size: 32px; }
+.prism .flow-complete .flow-reference { background: #182751; color: white; text-align: left; border: 0; }
+.prism .flow-reference .flow-label { color: #b1d8ff; }
+.prism .flow-reference > span { justify-content: space-between; font-size: 24px; }
+.prism .flow-complete .flow-panel { border: 0; margin: 7px 0 0; }
+.prism .flow-complete .flow-note { margin: 0 0 22px; }
 .prism .flow-mark { border-radius: 13px; }
+.prism .flow-screen-39 .flow-title { margin-bottom: 3px; line-height: 1.14; }
+.prism .flow-screen-39 .flow-tiles { margin-top: 14px; }
+.prism .flow-screen-39 .flow-tiles button { min-height: 115px; font-size: 15px; }
+.prism .flow-screen-39 .flow-tiles button:first-child { color: white; background: #182751; }
+.prism .flow-screen-39 .flow-tiles button:first-child svg { color: var(--flow-sky); }
+.prism .flow-message {
+  margin: 11px 0 22px; padding: 0; max-width: none; border-radius: 0; color: var(--ink);
+  background: transparent; font: 700 26px/1.2 var(--heading); letter-spacing: -.7px;
+}
+.prism .flow-response { padding: 18px; background: var(--panel); border-radius: 15px; margin-bottom: 10px; }
+.prism .flow-response > strong { color: var(--flow-blue); }
+.prism .flow-response .ui-row { margin-top: 14px; padding: 12px 0 0; border: 0; border-top: 1px solid var(--line); }
+.prism .flow-answer { list-style: none; padding: 0; margin: 12px 0 0; counter-reset: answer; }
+.prism .flow-answer li { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 9px; counter-increment: answer; }
+.prism .flow-answer li::before {
+  content: counter(answer); border-radius: 50%; color: var(--flow-blue); background: var(--flow-ice);
+  flex: none; width: 23px; height: 23px; display: grid; place-items: center; font: 700 12px var(--heading);
+}
+.prism .flow-composer > div { border-radius: 14px; padding: 9px 9px 9px 16px; }
+.prism .flow-composer .flow-send { border-radius: 10px; }
+.prism .flow-source-heading { background: var(--flow-ice); padding: 21px 19px; border-radius: var(--radius); }
+.prism .flow-source-heading .flow-mark { float: right; background: var(--panel); color: var(--flow-blue); }
+.prism .flow-source-heading .flow-label { color: var(--flow-blue); }
+.prism .flow-source-heading .flow-title { width: 245px; margin-top: 10px; }
+.prism .flow-source-heading p { margin-bottom: 0; }
 .prism .flow-voice { display: flex; flex-direction: column; align-items: stretch; }
-.prism .flow-wave { order: 1; margin: 0 0 16px; }
-.prism .flow-wave i { border-radius: 0; background: var(--flow-primary); }
+.prism .flow-wave { order: 1; margin: 0 0 16px; background: #182751; border-radius: 14px; height: 144px; }
+.prism .flow-wave i { border-radius: 0; background: var(--flow-sky); }
+.prism .flow-wave i:nth-child(4n) { background: #ecd1a6; }
 .prism .flow-voice .flow-actions, .prism .flow-voice .flow-link, .prism .flow-voice .flow-note { order: 2; }
 .prism .flow-voice .flow-actions { margin: 35px 0 12px; }
-.prism .flow-road { height: 125px; }
-.prism .flow-screen-33 .flow-estimate { padding-block: 4px 10px; }
-.prism .flow-step { color: var(--ink); }
+.prism .flow-priority, .prism .flow-dates { display: grid; grid-template-columns: repeat(2,1fr); gap: 9px; }
+.prism .flow-priority .flow-notice {
+  position: relative; flex-direction: column; gap: 15px; align-items: flex-start; padding: 15px;
+  background: var(--flow-ice); border: 0; border-radius: 13px;
+}
+.prism .flow-priority .flow-urgent { background: var(--danger-bg); border: 1px solid var(--danger-line); }
+.prism .flow-priority .flow-mark { background: var(--panel); }
+.prism .flow-priority .flow-line + span { text-wrap: balance; }
+.prism .flow-priority time { position: absolute; top: 24px; right: 16px; }
+.prism .flow-timeline .flow-notice { padding-block: 19px; }
+.prism .flow-timeline .flow-mark { color: var(--flow-blue); background: var(--flow-ice); }
+.prism .flow-screen-44 .flow-lead { color: var(--flow-warning); }
+.prism .flow-due { margin: 32px 0 21px; }
+.prism .flow-due strong { display: block; font-size: 40px; letter-spacing: -1.2px; line-height: 1.1; }
+.prism .flow-dates .flow-pair { flex-direction: column; align-items: start; gap: 6px; }
+.prism .flow-dates .flow-pair:last-child { background: var(--danger-bg); color: var(--flow-warning); }
+.prism .flow-dates .flow-pair:last-child b { color: inherit; }
+.prism .flow-screen-44 .flow-tiles { margin-top: 30px; }
+.prism .flow-screen-45 .flow-panel:first-child {
+  background: #182751; color: white; padding: 17px; border-radius: var(--radius); border: 0;
+}
+.prism .flow-fixed .flow-label, .prism .flow-fixed svg { color: var(--flow-sky); }
+.prism .flow-fixed p { color: #e8edf9; }
+.prism .flow-screen-45 .flow-toggle input:checked { background: var(--flow-blue); }
+.prism .flow-screen-46 .flow-tiles, .prism .flow-screen-57 .flow-tiles { margin-block: 12px 22px; }
+.prism .flow-screen-46 .flow-tiles button:first-child, .prism .flow-screen-57 .flow-tiles button:first-child { background: #182751; color: #fff; }
+.prism .flow-screen-46 .flow-tiles button:first-child svg, .prism .flow-screen-57 .flow-tiles button:first-child svg { color: var(--flow-sky); }
+.prism .flow-screen-47 .flow-tiles button { min-height: 80px; padding: 12px; }
+.prism .flow-appearance { margin-bottom: 17px; }
+.prism .flow-appearance button { height: 82px; }
+.prism .flow-appearance button i {
+  display: block; width: 49px; height: 35px; border-radius: 5px; border: 1px solid #a1aabc;
+  background: linear-gradient(90deg,#f5f6fa 19%,#9cb9dd 19% 36%,#f5f6fa 36% 42%,#9cb9dd 42% 81%,#f5f6fa 81%);
+  box-shadow: inset 0 12px 0 #f5f6fa, inset 0 -7px 0 #f5f6fa;
+}
+.prism .flow-appearance [data-theme="dark"] i { filter: invert(1); }
+.prism .flow-appearance [data-theme="system"] i { background: linear-gradient(115deg,#f6f7fa 50%, #192947 50%); box-shadow: none; }

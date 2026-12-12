@@ -138,100 +138,221 @@ function portfolioScreen(id,style,ui){
   }
   function holdingList(items,byExposure=false){
     if(!items.length) return `<p class="pv-note">No holdings match these filters.</p><button class="ui-action" data-reset-filter>Reset filters</button>`;
-    return `<div class="pv-list">${items.map(h=>`<button data-holding="${a.items.indexOf(h)}" style="--weight:${hidden?0:h.value/a.value*100}%" class="pv-c${categories.indexOf(h.group)}">
+    const denominator=byExposure?Math.max(a.value,...items.map(exposure)):a.value;
+    return `<div class="pv-list">${items.map(h=>`<button data-holding="${a.items.indexOf(h)}" style="--weight:${hidden?0:(byExposure?exposure(h):h.value)/denominator*100}%" class="pv-c${categories.indexOf(h.group)}">
       <i class="pv-c${categories.indexOf(h.group)}">${h.code}</i>
       <span>${h.name}<small>${h.group} · ${percent(byExposure?exposure(h):h.value,a.value)}</small></span>
       <span>${dollars(byExposure?exposure(h):h.value,false)}<small class="${hidden||byExposure?'':h.pnl<0?'loss':'profit'}">${byExposure?'Exposure':changeText(h.pnl)}</small></span></button>`).join('')}</div>`;
   }
-  const baseInfo=`<div class="pv-meta">${control}${privacy}</div><p class="pv-asof">USD · Valued as of ${valuation}</p>`;
   const totals=a.items.reduce((sum,h)=>sum+h.value,0);
   const unrealized=a.items.reduce((sum,h)=>sum+h.pnl,0);
+  const baseInfo=`<div class="pv-meta">${control}${prism?`<span>USD · ${valuation}</span>`:''}${privacy}</div>
+    ${prism?'':`<p class="pv-asof">USD · Valued as of ${valuation}</p>`}`;
   const portfolioLinks=`<div class="pv-links">${[[9,'Holdings','layers'],[12,'Allocation','chart-pie'],[49,'Statements','files']].map(([to,title,name])=>`<button data-go="${to}">${icon(name,19)}${title}</button>`).join('')}</div>`;
-  const facts=`<div class="pv-surface">${dataRow('Invested assets',dollars(totals))}${dataRow('Cash balance',dollars(a.cash))}${a.interest?dataRow('Accrued interest',dollars(a.interest)):''}${dataRow('Net asset value',amount)}${dataRow('Buying power',dollars(a.power))}${dataRow('Unrealized gain',changeText(unrealized))}</div>`;
+  const summary=[
+    ['Invested assets',dollars(totals)],['Cash balance',dollars(a.cash)],
+    ['Buying power',dollars(a.power)],['Unrealized gain',changeText(unrealized)]
+  ];
+  const facts=`<div class="pv-surface pst-facts">
+      ${summary.map(([title,value])=>dataRow(title,value)).join('')}
+      ${a.interest?dataRow('Accrued interest',dollars(a.interest)):''}
+      ${dataRow('Net asset value',amount)}</div>`;
   const subnav=`${row(8,'Portfolio breakdown','Figures and top exposures','list-tree')}${row(14,'Exposure and cash','Cash available and collateral','wallet')}${row(48,'Value history','Compare valuations','chart-line')}`;
-  const transactions=`<div class="pv-surface">${dataRow('Change in value',changeText(a.change))}${dataRow('Net deposits',dollars(a.deposit))}${dataRow('Investment gain',changeText(a.change-a.deposit))}</div>`;
+  const transactions=`<div class="pv-surface pst-movement">${dataRow('Change in value',changeText(a.change))}${dataRow('Net deposits',dollars(a.deposit))}${dataRow('Investment gain',changeText(a.change-a.deposit))}</div>`;
   const actions=`${row(52,'Talk to my advisor','Call or request a callback','phone')}${row(39,'Ask AFC','Get help reading your statement','message-square')}`;
+  const shell=(body,cls='')=>`<div class="pst pst-${id} ${cls}">${body}</div>`;
+  const metrics=items=>`<div class="pst-metrics">${items.map(([title,value])=>`<div><small>${title}</small><b>${value}</b></div>`).join('')}</div>`;
+  const graphic=(items)=>hidden?'':`<div class="pst-band" aria-hidden="true">${items.filter(item=>item.total>0).map(({total,index})=>`<i style="flex:${total}" class="pv-c${index}"></i>`).join('')}</div>`;
+  const badge=(label,value,meta='')=>`<div class="pst-badge"><span>${label}</span><b>${value}</b>${meta?`<span>${meta}</span>`:''}</div>`;
+  const panorama=(title,value,meta,photo='horizon.png')=>`<div class="pst-panorama" style="--photo:url('assets/about/${photo}')">${accountPicker}${badge(title,value,meta)}</div>`;
+  const allocationList=()=>classTotals.map(({group,index,total})=>`<button data-group="${group}" class="pst-weight pv-c${index}">
+    <span>${group}</span><small>${dollars(total)}</small><b>${percent(total,a.value)}</b>
+    <i style="--fraction:${100*total/a.value}%"></i></button>`).join('');
+  const exposureNote=a.margin?'Futures can control more than the account value. That’s why exposure can exceed 100%.':'Exposure is the size of a position compared with your account value.';
   switch(id){
     case 4: case 7:return home();
-    case 5:return `${prism?`${baseInfo}<button data-go="48" class="pv-balance"><b>${amount}</b>${gain}</button>${allocation(true)}`:chartCard}
-      ${margin}${portfolioLinks}${heading('Account summary',8,'Details')}${facts}
-      ${section('Since 13 Nov 2026')}${transactions}
-      <p class="pv-note">The investment gain excludes deposits and withdrawals.</p>${subnav}${actions}`;
-    case 6: case 58:return `<div class="pv-mast"><span>Combined value · USD</span><b>${dollars(accounts[0].value+accounts[1].value)}</b>2 accounts · ${valuation}</div>
-      ${section(id===6?'Choose an account':'Included accounts')}
-      ${accounts.map((item,index)=>`<button class="pv-surface pv-choose" data-account="${index}">
-        <div>${icon(index?'landmark':'chart-no-axes-combined',22)} ${item.name} · •• ${item.number}
-        ${s.account===index?icon('circle-check',20):icon('chevron-right',18)}</div>
-        <b>${dollars(item.value)}</b>
-        <small>USD · ${valuation}</small>
-        ${item.margin?'<em>Margin call · Action needed</em>':''}</button>`).join('')}
-      ${id===6?row(58,'All accounts','View the combined balance','layers'):row(59,'Trading account needs attention','View the outstanding margin call','triangle-alert')}`;
-    case 8:return `${baseInfo}${facts}<p class="pv-note">Unrealized gain or loss compares the latest valuation with the purchase cost of investments you still own.</p>
-      ${section('Top holdings by exposure')}${holdingList([...a.items].sort((x,y)=>exposure(y)-exposure(x)).slice(0,3),true)}
-      ${row(14,'How exposure works','See futures and cash details','info')}${cta(13,'Original statement')}`;
+    case 5:{
+      const balance=`<div class="pst-balance">${baseInfo}<button data-go="48">${badge('Portfolio value',amount,`${gain} since 13 Nov`)}${hidden?'':trend(a,style)}</button></div>`;
+      const changes=`${section('Since 13 Nov 2026')}${transactions}<p class="pv-note">The investment gain excludes deposits and withdrawals.</p>`;
+      const summaryBlock=`${heading('Account summary',8,'Breakdown')}${metrics(summary)}`;
+      if(horizon) return shell(`${panorama('Portfolio value · USD',amount,`${shortChange} since 13 Nov`)}
+        <div class="pst-float">${portfolioLinks}</div>
+        ${margin}${heading('Value history',48,'As of 11 Dec')}<button class="pst-mini-chart" data-go="48">
+        ${trend(a,style)}<span>Dec 2025</span><span>Dec 2026</span></button>
+        ${summaryBlock}${changes}${subnav}${actions}`);
+      if(prism) return shell(`${balance}${margin}${heading('Asset allocation',12,'Details')}${allocation(true)}
+        ${portfolioLinks}${summaryBlock}${changes}${subnav}${actions}`);
+      return shell(`${chartCard}${margin}${portfolioLinks}${summaryBlock}${changes}${subnav}${actions}`);
+    }
+    case 6: case 58:{
+      const combined=accounts.reduce((sum,item)=>sum+item.value,0);
+      const segment=accounts.map((item,index)=>({index,total:item.value}));
+      const all=id===58;
+      const total=`<div class="pst-sum">
+        <div class="pst-cap">${icon('wallet',19)} Combined value · USD ${privacy}</div>
+        <b>${dollars(combined)}</b><span>${accounts.length} accounts · As of ${valuation}</span>
+        ${prism||all?graphic(segment):''}</div>`;
+      const cards=accounts.map((item,index)=>{
+        const selected=s.account===index;
+        const weight=percent(item.value,combined);
+        const label=all?`${weight} of total`:`•• ${item.number} · USD`;
+        const change=changeText(item.change);
+        return `<button class="pst-wallet pv-c${index}" data-account="${index}" aria-pressed="${selected}">
+          <div class="pst-wallet-top"><i>${icon(index?'landmark':'chart-no-axes-combined',22)}</i>
+          <span><strong>${item.name}${all?' · •• '+item.number:''}</strong><small>${label}</small></span>
+          ${icon(!all&&selected?'circle-check':'chevron-right',20)}</div>
+          <b>${dollars(item.value)}</b>
+          ${all?`<small>${change} since 13 Nov</small>`:''}
+          ${prism&&!hidden?`<div class="pst-track"><i style="width:${weight}"></i></div>`:''}
+          ${item.margin?`<em>${icon('triangle-alert',15)} Margin call · Action needed</em>`:''}
+        </button>`;
+      });
+      const bottom=all?row(59,'Trading account needs attention','View margin call','triangle-alert'):row(58,'All accounts','View both accounts together','layers');
+      return shell(`${total}${section(all?'Share of total value':'Choose an account')}
+        <div class="pst-wallets">${cards.join('')}</div>${bottom}`);
+    }
+    case 8:{
+      const composition=graphic([{index:0,total:totals},{index:1,total:a.cash+a.interest}]);
+      const details=`<div class="pst-total">${badge('Net asset value',amount)}${composition}
+        <div class="pst-pair"><span>Invested ${percent(totals,a.value)}</span><span>Cash & interest ${percent(a.cash+a.interest,a.value)}</span></div></div>`;
+      const largest=holdingList([...a.items].sort((x,y)=>exposure(y)-exposure(x)).slice(0,3),true);
+      const breakdown=horizon?`${panorama('Net asset value · USD',amount,date,'why-afc.jpg')}<div class="pst-float">${metrics(summary)}</div>`
+        :`${baseInfo}${prism?details+metrics(summary):facts}`;
+      return shell(`${breakdown}${heading('Top holdings by exposure',14,'Details')}${largest}
+        <p class="pv-note">${exposureNote} Unrealized gain or loss compares the latest value with the original cost of your open positions.</p>
+        ${row(14,'How exposure works','See futures and cash details','info')}${cta(13,'Original statement')}`);
+    }
     case 9:{
       const positions=a.items.filter(h=>s.filter==='All'||h.group===s.filter);
-      if(s.sort==='Name')positions.sort((x,y)=>x.name.localeCompare(y.name));
-      if(s.sort==='Gain')positions.sort((x,y)=>y.pnl-x.pnl);
-      return `${baseInfo}${prism?`<div class="pv-strip"><div><small>Invested assets</small><b>${dollars(totals,false)}</b></div><div><small>Unrealized gain</small><b>${changeText(unrealized)}</b></div></div>`:''}<label class="pv-search">${icon('search',20)}<input type="search" data-search-holdings placeholder="Search holdings" aria-label="Search holdings"></label>
-        <div class="pv-filterbar"><button data-go="10">${icon('sliders-horizontal',17)} ${s.filter==='All'?'Filter & sort':s.filter} · ${s.sort}</button>
-        ${s.filter!=='All'||s.sort!=='Value'?'<button data-reset-filter>Reset</button>':`<span>${positions.length} positions</span>`}</div>
-        ${holdingList(positions)}<p class="pv-note" data-empty-search hidden>No matching holdings</p><p class="pv-note">Each position shows its share of account value and its unrealized gain or loss.</p>${portfolioLinks}${actions}`;
+      if(s.sort==='Name') positions.sort((x,y)=>x.name.localeCompare(y.name));
+      if(s.sort==='Gain') positions.sort((x,y)=>y.pnl-x.pnl);
+      const search=`<label class="pv-search">${icon('search',19)}<input type="search" data-search-holdings placeholder="Search holdings" aria-label="Search holdings"></label>`;
+      const filters=`<button data-go="10">${icon('sliders-horizontal',17)} ${s.filter==='All'?'Filter & sort':s.filter} · ${s.sort}</button>`;
+      const active=s.filter!=='All'||s.sort!=='Value';
+      const reset=active?'<button data-reset-filter>Reset</button>':`<span>${positions.length} ${positions.length===1?'position':'positions'}</span>`;
+      const controls=horizon?`${panorama('Invested assets · USD',dollars(totals),date,'towers.jpg')}
+        <div class="pst-float">${search}</div><div class="pv-filterbar">${filters}${reset}</div>`
+        :prism?`${baseInfo}${metrics([summary[0],summary[3]])}
+        <div class="pv-filterbar">${search}${filters}</div>${active?reset:''}`
+        :`${baseInfo}${search}<div class="pv-filterbar">${filters}${reset}</div>`;
+      return shell(`${controls}${holdingList(positions)}
+        <p class="pv-note" data-empty-search hidden>No matching holdings</p>
+        <p class="pv-note">Each position shows its share of account value and its unrealized gain or loss.</p>${portfolioLinks}${actions}`);
     }
     case 10:{
-      const chip=(name,key)=>`<button data-pv-choice="${key}" data-value="${name}" aria-pressed="${s[key]===name}">${name}</button>`;
-      const count=a.items.filter(h=>s.filter==='All'||h.group===s.filter).length;
-      return `${baseInfo}${section('Asset class')}<div class="pv-chips">${['All',...new Set(a.items.map(h=>h.group))].map(item=>chip(item,'filter')).join('')}</div>
-        ${section('Sort by')}<div class="pv-chips">${['Value','Gain','Name'].map(item=>chip(item,'sort')).join('')}</div>
-        <p class="pv-note">Value and gain show the highest figure first. Name sorts from A to Z.</p>
-        ${cta(9,`Show ${count} ${count===1?'holding':'holdings'}`)}<button class="pv-reset" data-reset-filter>Reset</button>`;
+      const classes=['All',...new Set(a.items.map(h=>h.group))];
+      const names={All:'layers',Stocks:'chart-candlestick',Bonds:'landmark',Funds:'blocks',Derivatives:'git-branch'};
+      const countFor=name=>a.items.filter(h=>name==='All'||h.group===name).length;
+      const count=countFor(s.filter);
+      const options=classes.map(name=>`<button data-pv-choice="filter" data-value="${name}" aria-pressed="${s.filter===name}">
+        ${icon(names[name],20)}<span>${name}</span><small>${countFor(name)}</small>
+        ${icon(s.filter===name?'circle-check':'circle',18)}</button>`).join('');
+      const sort=`<div class="pv-chips">${['Value','Gain','Name'].map(name=>`<button data-pv-choice="sort" data-value="${name}" aria-pressed="${s.sort===name}">${name} ${icon(name==='Name'?'arrow-down-a-z':'arrow-down-wide-narrow',16)}</button>`).join('')}</div>`;
+      const filters=`${section('Asset class')}<div class="pst-options">${options}</div>`;
+      const sorts=`${section('Sort by')}${sort}`;
+      return shell(`${baseInfo}${prism?sorts+filters:filters+sorts}
+        <p class="pv-note">${s.sort==='Name'?'Holdings are listed from A to Z.':'Highest '+s.sort.toLowerCase()+' first.'}</p>
+        <div class="pst-apply"><button class="pv-reset" data-reset-filter>Reset</button>${cta(9,`Show ${count} ${count===1?'holding':'holdings'}`)}</div>`);
     }
     case 11:{
       const h=a.items[s.holding]||a.items[0];
-      const priceSuffix=h.group==='Bonds'?'% of face value':'';
-      const price=value=>hidden?'••••':priceSuffix?value.toFixed(2)+'%':dollars(value);
-      return `${baseInfo}<div class="pv-mast">${h.group} · ${h.name}<b>${dollars(h.value)}</b>Estimated value</div>
-        <div class="pv-surface">${dataRow('Unrealized gain / loss',changeText(h.pnl))}${dataRow('Portfolio weight',percent(h.value,a.value))}${dataRow('Exposure',dollars(exposure(h)))}${dataRow(h.group==='Bonds'?'Face value':'Quantity',hidden?'••••':h.units.toLocaleString('en-US'))}${dataRow('Entry price',price(h.entry))}${dataRow('Valuation price',price(h.price))}</div>
-        <p class="pv-note">${h.code==='EF'?hidden?'Exposure is the size of the position controlled by your contracts.':'10 contracts × 5,800 points × $50 per point gives $2.9 million of exposure. A futures contract can control more than its account value.':priceSuffix?'Bond prices are shown as a percentage of face value.':'Unrealized gain or loss is the change in the value of your open position since purchase.'}</p>${cta(52,'Discuss with my advisor')}`;
+      const bond=h.group==='Bonds';
+      const price=value=>hidden?'••••':bond?value.toFixed(2)+'%':dollars(value);
+      const unitLabel=bond?'Face value':'Quantity';
+      const units=hidden?'••••':h.units.toLocaleString('en-US');
+      const pnl=changeText(h.pnl);
+      const summary=`<div class="pst-instrument">
+        <i>${h.code}</i><div><strong>${h.name}</strong><small>${h.group} · USD</small></div></div>`;
+      const value=badge('Estimated value',dollars(h.value));
+      const priceBar=(title,value)=>`<div><span>${title}</span><b>${price(value)}</b>
+        ${hidden?'':`<i style="width:${100*value/Math.max(h.entry,h.price)}%"></i>`}</div>`;
+      const prices=`<div class="pst-prices">${priceBar('Entry price',h.entry)}${priceBar('Valuation price',h.price)}</div>`;
+      const metricsList=[['Unrealized gain / loss',pnl],['Portfolio weight',percent(h.value,a.value)],['Exposure',dollars(exposure(h))],[unitLabel,units]];
+      const quote=horizon?panorama(h.name,dollars(h.value),`Estimated value · ${valuation}`,'towers.jpg')
+        :`${baseInfo}<div class="pst-quote">${summary}${value}</div>`;
+      const position=prism?`${prices}${metrics(metricsList)}`:horizon?`<div class="pst-float">${metrics(metricsList)}</div>${prices}`
+        :`<div class="pv-surface">${metricsList.map(([key,val])=>dataRow(key,val)).join('')}${dataRow('Entry price',price(h.entry))}${dataRow('Valuation price',price(h.price))}</div>`;
+      let explanation='Unrealized gain or loss compares the valuation price to your entry price.';
+      if(bond) explanation='Bond prices are shown as a percentage of face value.';
+      if(h.code==='EF') explanation=hidden?'Exposure is the size of the position controlled by your contracts.':'10 contracts × 5,800 points × $50 per point gives $2.9 million of exposure.';
+      return shell(`${quote}${position}<p class="pv-note">${explanation}</p>${cta(52,'Discuss with my advisor')}`);
     }
-    case 12:return `${baseInfo}${section('By asset class')}${allocation(false)}
-      <p class="pv-note">Select a class to see its holdings. Weights use the total account value, including cash and accrued interest.</p>${portfolioLinks}${row(14,'Exposure and cash','','wallet')}`;
-    case 14:return `${baseInfo}${section('Cash in USD')}<div class="pv-surface">
-      ${dataRow('Cash balance',dollars(a.cash))}${dataRow('Held as collateral',dollars(a.cash-a.power))}${dataRow('Available cash',dollars(a.power))}</div>
-      ${section('Exposure vs. account value')}<div class="pv-surface">${a.items.map(h=>dataRow(h.name,percent(exposure(h),a.value))).join('')}</div>
-      <p class="pv-note">${a.margin?'A futures contract controls a larger investment for a smaller cash deposit. Its exposure can exceed 100% of the account value.':'Each percentage compares exposure to the total account value.'}</p>${actions}`;
+    case 12:{
+      const chart=prism?`<div class="pst-treemap">
+        ${classTotals.map(({group,index,total})=>`<button class="pv-c${index}" data-group="${group}" aria-label="${group} · ${percent(total,a.value)}" style="--share:${100*total/a.value}%">
+           <b>${percent(total,a.value)}</b><i></i><span>${group==='Cash & interest'?'Cash + int.':group}</span>
+        </button>`).join('')}</div>`:graphic(classTotals);
+      const rows=hidden?'<div class="pv-surface masked-chart">Allocation hidden</div>':`<div class="pst-weights">${chart}${allocationList()}</div>`;
+      const main=horizon?`${panorama('By asset class · USD',amount,date,'harbor.jpg')}<div class="pst-float">${rows}</div>`
+        :`${baseInfo}${section('By asset class')}${prism?rows:allocation(false)}`;
+      return shell(`${main}<p class="pv-note">Tap an asset class to see its holdings. Percentages use the full account value including cash and interest.</p>${portfolioLinks}${row(14,'Exposure and cash','','wallet')}`);
+    }
+    case 14:{
+      const balance=`<div class="pst-total">${badge('Available cash · USD',dollars(a.power))}
+        ${graphic([{total:a.power,index:0},{total:a.cash-a.power,index:1}])}
+        ${dataRow('Held as collateral',dollars(a.cash-a.power))}${dataRow('Cash balance',dollars(a.cash))}</div>`;
+      const top=horizon?`${panorama('Available cash · USD',dollars(a.power),date,'why-afc.jpg')}
+        <div class="pst-float">${metrics([['Cash balance',dollars(a.cash)],['Held as collateral',dollars(a.cash-a.power)]])}</div>`:baseInfo+balance;
+      const maxExposure=Math.max(...a.items.map(exposure));
+      const exposureRows=a.items.map(h=>`<div class="pst-exposure pv-c${categories.indexOf(h.group)}">
+        ${dataRow(h.name,percent(exposure(h),a.value))}
+        ${prism&&!hidden?`<i style="width:${exposure(h)/maxExposure*100}%"></i>`:''}</div>`);
+      return shell(`${top}${section('Exposure vs. account value')}<div class="pv-surface">${exposureRows.join('')}</div>
+        <p class="pv-note">${exposureNote}</p>${actions}`);
+    }
     case 48:{
       const dates=chartPoints(a).slice([0,-18,-7][s.range]);
       const selection=s.point??dates.length-1;
       const selected=dates[selection]||dates.at(-1);
       const delta=selected.value-dates[0].value;
-      return `${baseInfo}<div class="pv-surface pv-history">
+      const chart=`<div class="pv-surface pv-history">
         <div class="pv-chips">${['1 year','6 months','Since 13 Nov'].map((title,index)=>`<button data-range="${index}" aria-pressed="${s.range===index}">${title}</button>`).join('')}</div>
         <p>${selected.date} · USD</p><b>${dollars(selected.value)}</b>
         <span>${changeText(delta)} since ${dates[0].date}</span>${trend(a,style,{points:dates,select:true})}
         <div class="pv-axis"><span>${dates[0].date}</span><span>${dates.at(-1).date}</span></div>
-        ${hidden?'':`<input type="range" aria-label="Select valuation date" min="0" max="${dates.length-1}" value="${selection}" data-history>`}</div>
+        ${hidden?'':`<input type="range" aria-label="Select valuation date" min="0" max="${dates.length-1}" value="${selection}" data-history>`}</div>`;
+      const chartHeader=horizon?accountPicker:baseInfo;
+      return shell(`<div class="pst-chart">${chartHeader}${chart}</div>
         ${section('Since 13 Nov 2026')}${transactions}
-        <p class="pv-note">${a.deposit?'A deposit on 18 Nov increased the account balance. The investment gain excludes this deposit.':'There were no deposits or withdrawals during this period.'}</p>${row(49,'Statements','','files')}`;
+        <p class="pv-note">${a.deposit?'A deposit on 18 Nov increased the account balance. The investment gain excludes this deposit.':'There were no deposits or withdrawals during this period.'}</p>${row(49,'Statements','','files')}`);
     }
-    case 49:return `${baseInfo}${section('Portfolio valuations')}<label class="pv-year">Statement year<select aria-label="Statement year" data-year><option value="all">All years</option><option>2026</option><option>2025</option></select></label><div class="pv-list">${[...chartPoints(a)].reverse().map((p,i)=>
-      `<button data-statement="${i}" data-issued="${p.date.slice(-4)}"><i>${icon('file-text',20)}</i><span>${p.date}<small>${accountName} · PDF</small></span>${icon('chevron-right',18)}</button>`).join('')}</div>
-      ${row(45,'Statement notifications','','bell')}`;
+    case 49:{
+      const documents=[...chartPoints(a)].reverse();
+      const latest=`<button class="pst-latest" data-statement="0" data-issued="2026">
+        <i>${icon('file-text',29)}</i><span><small>Latest statement</small><b>${valuation}</b><small>Portfolio valuation · PDF</small></span>
+        ${icon('arrow-up-right',20)}</button>`;
+      const year=`<label class="pv-year">Statement archive<select aria-label="Statement year" data-year><option value="all">All years</option><option>2026</option><option>2025</option></select></label>`;
+      const archive=documents.slice(1).map((p,i)=>`<button data-statement="${i+1}" data-issued="${p.date.slice(-4)}"><i>${icon('file-text',20)}</i><span>${p.date}<small>${accountName} · PDF</small></span>${icon('chevron-right',18)}</button>`);
+      return shell(`${baseInfo}${latest}${year}<div class="pv-list">${archive.join('')}</div>${row(45,'Statement notifications','','bell')}`);
+    }
     case 13:{
       const p=chartPoints(a).at(-1-s.statementDate);
-      return `${baseInfo}${hidden?'<p class="pv-note">Show balances to read the statement.</p>':`
-        <div class="pv-paper"><img src="assets/logo_light.png" alt="AFC" width="84">
-          <h3>Portfolio valuation</h3><p>${p.date} · USD · ${accountName}</p>
-          ${dataRow('Account value',dollars(p.value))}
-          ${s.statementDate===0?`${dataRow('Invested assets',dollars(totals))}${dataRow('Cash balance',dollars(a.cash))}${dataRow('Accrued interest',dollars(a.interest))}<h4>Holdings</h4>${a.items.map(h=>dataRow(h.name,dollars(h.value))).join('')}`:''}
-          <small>Design preview · 1 / 1</small></div>
-        <button class="ui-action" data-download>${icon('printer',20)} Print or save PDF</button>`}${row(49,'All statements','','files')}`;
+      const statement=`<div class="pv-paper"><header><img src="assets/logo_light.png" alt="AFC" width="82"><span>${accountName}</span></header>
+        <h3>Portfolio valuation</h3><p>${p.date} · USD</p>
+        <div class="pst-doc-total">Account value <b>${dollars(p.value)}</b></div>
+        ${s.statementDate===0?`${dataRow('Invested assets',dollars(totals))}${dataRow('Cash balance',dollars(a.cash))}${dataRow('Accrued interest',dollars(a.interest))}<h4>Holdings</h4>${a.items.map(h=>dataRow(h.name,dollars(h.value))).join('')}`:''}
+        <footer>Arab Finance Corporation <span>1 / 1</span></footer></div>`;
+      const exportPDF=`<button class="ui-action" data-download>${icon('printer',20)} Print or save PDF</button>`;
+      if(hidden) return `${baseInfo}<p class="pv-note">Show balances to read the statement.</p>${row(49,'All statements','','files')}`;
+      return `${baseInfo}${prism?exportPDF:''}${statement}${prism?'':exportPDF}${row(49,'All statements','','files')}`;
     }
-    case 59:return `<div class="pv-warning"><span>${icon('triangle-alert',24)} Action needed</span><b>${dollars(accounts[0].margin)}</b>Trading · •• 7916 · Due 14 Dec 2026</div>
-      ${section('What this means')}<p class="pv-note">The trading account needs additional collateral. Contact your advisor to discuss how to cover the outstanding amount.</p>${cta(52,'Call my advisor')}${row(32,'Contact AFC','','phone')}`;
-    case 60:return `<div class="pv-surface pv-offline">${icon('wifi-off',38)}<h3>Unable to update</h3><p>Check your connection and try again.</p>${cta(5,'Try again')}</div>${row(32,'Contact AFC','','phone')}`;
+    case 59:{
+      const notice=`<div class="pv-warning"><span>${icon('triangle-alert',24)} Action needed</span>
+        <b>${dollars(accounts[0].margin)}</b>Trading · •• 7916 · Due 14 Dec 2026</div>`;
+      const desk=`<button class="pst-advisor" data-go="52"><span><small>Your advisor</small><b>Advisory Desk</b></span>${icon('phone',22)}</button>`;
+      const summary=prism?`<div class="pst-due">
+        <div>${icon('triangle-alert',24)} Additional collateral needed <b>${dollars(accounts[0].margin)}</b></div>
+        ${metrics([['Trading account','•• 7916'],['Due by','14 Dec 2026']])}</div>`:notice;
+      const details=`${section('What this means')}<p class="pv-note">The trading account needs additional collateral. Contact your advisor to discuss how to cover the outstanding amount before the deadline.</p>`;
+      const contact=row(32,'Contact AFC','','phone');
+      if(horizon) return shell(`${summary}${desk}${details}${contact}`);
+      if(prism) return shell(`${summary}${details}${row(52,'Talk to my advisor','Call or request a callback','headset')}${contact}`);
+      return shell(`${summary}${details}${cta(52,'Call my advisor')}${contact}`);
+    }
+    case 60:return shell(`<div class="pv-surface pv-offline">${icon('wifi-off',38)}<h3>Unable to update</h3><p>Check your connection and try again.</p>${cta(5,'Try again')}</div>${row(32,'Contact AFC','','phone')}`);
   }
 }
+
 function exposure(holding){
   return holding.code==='EF'?holding.units*holding.price*50:holding.value;
 }

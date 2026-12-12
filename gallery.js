@@ -1,31 +1,3 @@
-const screens = [
-  '', 'Welcome', 'Sign in', 'Enter your email code', 'Client home', 'Portfolio', 'Your accounts',
-  'Hidden balances', 'Portfolio breakdown', 'Holdings', 'Filter & sort', 'Holding details',
-  'Asset allocation', 'Portfolio statement', 'Exposure & cash', 'Explore AFC', 'Services',
-  'Our services', 'Online trading', 'Insights', 'Advisory Desk', 'Economic sectors', 'Articles',
-  'About AFC', 'Who we are', 'Our history', 'Why AFC', 'Senior management', 'Corporate governance',
-  'Careers', 'Support', 'Frequently asked questions', 'Contact AFC', 'Car Financing', 'Your details',
-  'Income and vehicle', 'Loan term', 'Review and consent', 'Application received', 'Ask AFC',
-  'Ask AFC', 'Answer source', 'Ask AFC', 'Notifications', 'Notification details',
-  'Notification preferences', 'Profile', 'Account settings', 'Value history', 'Statements',
-  'Biometric unlock', 'Article', 'Your advisor', 'Service details', 'Ask AFC', 'Sign out',
-  'Incorrect code', 'Guest profile', 'Your investments', 'Margin call', 'Portfolio unavailable'
-];
-const labels = {40:'Assistant answer',42:'Voice question',54:'Advisor handoff',58:'All accounts',60:'Offline portfolio'};
-const label = id => labels[id] || screens[id];
-const groups = {
-  'Client access':[1,2,3,56,50,4],
-  'Portfolio':[5,6,58,7,8,48,9,10,11,12,14,49,13,59,60],
-  'Services & insights':[15,16,17,53,18,19,20,21,22,51],
-  'About AFC':[23,24,25,26,27,28,29],
-  'Support':[30,31,32,52],
-  'Car Financing':[33,34,35,36,37,38],
-  'Ask AFC':[39,40,41,42,54],
-  'Notifications & profile':[43,44,45,46,47,55,57]
-};
-const order = Object.values(groups).flat();
-const paths = {home:4,portfolio:5,'explore-support':15,'about-afc':23,'car-financing':33,'ask-afc':39,'notifications-settings':43,'welcome-sign-in':1};
-const styles = {classic:'Classic',horizon:'Horizon',prism:'Prism'};
 const $ = selector => document.querySelector(selector);
 const picker = $('#picker');
 const stage = $('#stage');

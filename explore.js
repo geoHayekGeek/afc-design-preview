@@ -125,9 +125,9 @@ function exploreScreen(id, style, ui) {
     const url = path.startsWith('/') ? 'https://www.afc.com.lb' + path : path;
     return `<a class="ed-external" href="${url}" target="_blank" rel="noopener noreferrer">${label} ${arrow}</a>`;
   };
-  const feature = (photo, meta, title, route) => {
+  const feature = (photo, meta, title, route, index = 0) => {
     const element = route ? 'button' : 'div';
-    return `<${element} class="ed-feature" ${route ? `data-go="${route}"` : ''}>
+    return `<${element} class="ed-feature" ${route ? `data-go="${route}" data-ed-article="${index}"` : ''}>
       ${shot(photo)}
       <span class="ed-caption"><span class="ed-meta">${meta}</span><strong>${title}</strong></span>
       ${route ? `<span class="ed-next">${icon('arrow-right', 19)}</span>` : ''}
@@ -152,7 +152,7 @@ function exploreScreen(id, style, ui) {
     return `<button class="ed-story" data-go="51" data-ed-article="${index}">
       <span><span class="ed-meta">${item.topic} · ${item.date}</span>
       <strong>${item.title}</strong><small>${item.summary}</small></span>
-      ${item.photo ? shot(item.photo) : icon('chevron-right', 18)}
+      ${item.photo && !(prism && id === 21) ? shot(item.photo) : icon('chevron-right', 18)}
     </button>`;
   };
   const featuredStory = () => feature(afcStories[0].photo, 'Economy · ' + afcStories[0].date, afcStories[0].title, 51);
@@ -167,6 +167,44 @@ function exploreScreen(id, style, ui) {
   const ask = action(39, 'Ask AFC', 'Ask a question by text or voice', 'message-circle');
   const support = action(30, 'Support', 'Account access, statements and FAQs', 'circle-help');
   const contact = action(32, 'Contact AFC', 'Call, email or find the office', 'phone');
+  const classic = style === 'classic';
+  const horizon = style === 'horizon';
+  const prism = style === 'prism';
+  const photograph = file => `<div class="ed-strip">${shot(file)}</div>`;
+  const links = entries => `<div class="ed-links">${entries.map(([route, name, symbol, attributes = '']) =>
+    `<button data-go="${route}" ${attributes}>${icon(symbol, 23)}<strong>${name}</strong></button>`
+  ).join('')}</div>`;
+  const tiles = entries => `<div class="ed-tiles">${entries.map(([route, name, file, attributes = '']) =>
+    `<button data-go="${route}" ${attributes}>${shot(file)}<span><strong>${name}</strong>${arrow}</span></button>`
+  ).join('')}</div>`;
+  const stats = entries => `<div class="ed-stats">${entries.map(([value, label]) =>
+    `<span><b>${value}</b>${label}</span>`
+  ).join('')}</div>`;
+  const storyCards = indices => `<div class="ed-covers">${indices.map(index => {
+    const item = afcStories[index];
+    return `<button data-go="51" data-ed-article="${index}">${shot(item.photo)}
+      <span class="ed-meta">${item.date}</span><strong>${item.title}</strong></button>`;
+  }).join('')}</div>`;
+  const advisorPhoto = 'advisor.jpg';
+  const officePhoto = 'towers.jpg';
+  const cityPhoto = 'harbor.jpg';
+  const trading = action(18, 'Online trading', 'Compare AFC trading platforms', 'monitor');
+  const services = action(17, 'Our services', 'Trading, advisory and financing', 'briefcase-business');
+  const about = action(23, 'About AFC', 'People, heritage and governance', 'landmark');
+  const searchBody = () => {
+    if (prism) return `
+      ${links([[19, 'Insights', 'newspaper'], [30, 'Support', 'headphones'], [39, 'Ask AFC', 'message-circle']])}
+      ${tiles([[16, 'Services', officePhoto], [23, 'About AFC', cityPhoto]])}
+      ${section('From the Advisory Desk')}${story(0)}
+      ${group(contact)}`;
+    if (horizon) return `
+      ${feature('horizon.png', 'AFC research', 'Market insights', 19)}
+      ${pair([[30, 'Support', 'headphones'], [39, 'Ask AFC', 'message-circle']])}
+      ${group(action(16, 'Services', 'Investing, trading and car financing', 'briefcase-business'), about, contact)}`;
+    return `${pair([[19, 'Insights', 'newspaper'], [30, 'Support', 'headphones']])}
+      ${section('From the Advisory Desk')}${featuredStory()}
+      ${group(action(16, 'Services', 'Investing, trading and car financing', 'briefcase-business'), about, ask, contact)}`;
+  };
   const directory = () => {
     const links = [
       [19, 'Insights', 'Research and articles', 'newspaper'],
@@ -192,12 +230,7 @@ function exploreScreen(id, style, ui) {
       <div class="ed-results" hidden>${links.map(item => `<div class="ed-result">${action(...item)}</div>`).join('')}
         <p class="ed-empty" role="status" hidden>No matches. Try “trading” or “statements”.</p>
       </div>
-      <div class="ed-discover">
-        ${pair([[19, 'Insights', 'newspaper'], [30, 'Support', 'headphones']])}
-        ${section('From the Advisory Desk')}${featuredStory()}
-        ${group(action(16, 'Services', 'Investing, trading and car financing', 'briefcase-business'),
-          action(23, 'About AFC', 'People, heritage and governance', 'landmark'), ask, contact)}
-      </div>`;
+      <div class="ed-discover">${searchBody()}</div>`;
   };
   const company = group(
     action(25, 'Our history', 'From Beirut to global markets', 'history'),
@@ -215,122 +248,216 @@ function exploreScreen(id, style, ui) {
   </div>`;
   const article = afcStories[selectedStory];
   const service = afcServices[selectedService];
+  const companyTiles = () => tiles([
+    [25, 'Our history', 'beirut-history.jpg'], [27, 'Leadership', advisorPhoto]
+  ]);
+  const governance = action(28, 'Corporate governance', 'Board, oversight and policies', 'shield-check');
+  const career = action(29, 'Careers', '', 'briefcase-business');
+  const why = action(26, 'Why AFC', 'Markets, technology and advice', 'compass');
+  const themeLinks = () => links([[20, 'Advisory Desk', 'newspaper'], [21, 'Sectors', 'chart-pie'], [22, 'Articles', 'book-open']]);
+  const serviceTiles = () => tiles([
+    [53, 'Markets', 'breadth.png', 'data-ed-service="0"'],
+    [53, 'Advisory', advisorPhoto, 'data-ed-service="1"'],
+    [53, 'Corporate', officePhoto, 'data-ed-service="2"'],
+    [18, 'Trading', 'earnings.jpg']
+  ]);
+  const research = group(storyLink, action(21, 'Economic sectors', 'Research by industry', 'chart-pie'),
+    action(22, 'Articles', 'Investment ideas and explainers', 'book-open'));
+  const team = `<div class="ed-people">${[
+    ['MW', 'Michel Wazir', 'Chairman and General Manager', 'Michel has worked in private banking and wealth management in Lebanon and Switzerland.'],
+    ['EM', 'Emile Mehanna', 'Chief Executive Officer', 'Emile helped launch AFC’s research, portfolio management and online trading services.']
+  ].map(([initials, name, role, bio]) => `<article><header><span aria-hidden="true">${initials}</span>
+    <div><strong>${name}</strong><small>${role}</small></div></header><p>${bio}</p></article>`).join('')}</div>`;
+  const office = `${classic ? '' : section('Beirut office')}
+    <p>New Starco Building, 4th floor<br>Mena El Hosn, Beirut, Lebanon</p>
+    ${openLink('https://www.google.com/maps/search/?api=1&query=Arab+Finance+Corporation+New+Starco+Beirut', 'Open in Google Maps')}`;
+  const callBack = openLink('/contact/', 'Request a callback on AFC’s website');
+  const deskContact = desk('Direct contact', '+961 1 379 159', 'advisory@afc.com.lb');
+  const desks = desk('Trading Desk', '+961 1 379 159', 'info@afc.com.lb') +
+    desk('Online trading', '+961 1 995 992', 'info@afc.trade');
+  const articlesLink = openLink('/resources/category/blog/', 'All articles on the AFC website');
+  const questions = `<div class="ed-questions">${afcHelp.map(([title, body, route, label], index) =>
+    `<details ${index === 0 ? 'open' : ''}><summary>${title} ${icon('chevron-down', 18)}</summary>
+      <p>${body}</p><button data-go="${route}">${label} ${icon('arrow-right', 16)}</button></details>`
+  ).join('')}</div>`;
   const render = () => {
     switch (id) {
       case 15:
         return directory();
-      case 16:
-        return `${group(action(17, 'Our services', 'Trading, advisory and financing', 'briefcase-business'),
-          action(18, 'Online trading', 'Compare AFC trading platforms', 'monitor'), advisorLink)}
-          ${section('Car financing')}
-          ${feature('coupe.png', 'New and used cars', 'Plan your car purchase', 33)}
-          ${group(support)}`;
+      case 16: {
+        const car = feature('coupe.png', 'New and used cars', 'Plan your car purchase', 33);
+        if (horizon) return `${feature(officePhoto, 'Investing with AFC', 'Our services', 17)}
+          ${pair([[18, 'Trading', 'chart-candlestick'], [52, 'Advisor', 'phone']])}
+          ${section('Car financing')}${car}${group(support)}`;
+        if (prism) return `${tiles([[17, 'Our services', officePhoto], [18, 'Trading', 'breadth.png']])}
+          ${group(advisorLink)}${section('Car financing')}${car}${group(support)}`;
+        return `${group(services, trading, advisorLink)}${section('Car financing')}${car}${group(support)}`;
+      }
       case 17:
-        return `${feature('why-afc.jpg', 'Arab Finance Corporation', 'Investing with AFC')}
+        if (prism) return `${serviceTiles()}${group(action(33, 'Car financing', 'Check eligibility and apply.', 'car'), contact)}`;
+        if (horizon) return `${feature('earnings.jpg', 'Arab Finance Corporation', 'Investing with AFC')}
           ${serviceList()}${group(contact)}`;
-      case 18:
-        return `${lead('Choose a platform to trade outside the AFC app.')}
-          ${platform('AFC Trader', 'Use MetaTrader 5 to trade contracts for difference on currencies, stocks, indices, metals, energy and ETFs.', 'https://www.afc-live.com/', 'Open AFC Trader', 'chart-candlestick')}
-          ${platform('AFC BeirutTrader', 'Access the Beirut Stock Exchange through AFC’s web platform.', '/online-trading-services/', 'BeirutTrader access details', 'landmark')}
-          <p class="ed-note">Leverage can magnify losses. Ask the trading desk about the risks before opening a position.</p>
-          ${group(contact)}`;
+        return `${feature('why-afc.jpg', 'Arab Finance Corporation', 'Investing with AFC')}${serviceList()}${group(contact)}`;
+      case 18: {
+        const international = platform('AFC Trader', 'Trade contracts for difference on currencies, stocks, indices, metals, energy and ETFs with MetaTrader 5.', 'https://www.afc-live.com/', 'Open AFC Trader', 'chart-candlestick');
+        const beirut = platform('AFC BeirutTrader', 'Access the Beirut Stock Exchange through AFC’s web platform.', '/online-trading-services/', 'BeirutTrader access details', 'landmark');
+        const risk = `<p class="ed-note">Leverage can magnify losses. Ask the trading desk about the risks.</p>`;
+        if (prism) return `${lead('Choose a trading platform.')}
+          <div class="ed-platforms">${photograph('breadth.png')}${international}${photograph(cityPhoto)}${beirut}</div>
+          ${risk}${group(contact)}`;
+        const intro = horizon ? feature(cityPhoto, 'Beirut and global markets', 'Where would you like to trade?') :
+          photograph('earnings.jpg') + lead('Choose a platform to trade outside the AFC app.');
+        return `${intro}${international}${beirut}${risk}${group(contact)}`;
+      }
       case 19:
-        return `${featuredStory()}${section('Explore research')}
-          ${group(storyLink, action(21, 'Economic sectors', 'Research by industry', 'chart-pie'),
-            action(22, 'Articles', 'Investment ideas and explainers', 'book-open'))}
-          ${section('More from AFC')}${story(1)}${group(ask)}`;
+        if (prism) return `${themeLinks()}${section('Latest research')}${featuredStory()}${storyCards([1, 2])}${group(ask)}`;
+        if (horizon) return `${featuredStory()}${themeLinks()}${section('More from AFC')}${story(1)}${group(ask)}`;
+        return `${featuredStory()}${section('Explore research')}${research}${section('More from AFC')}${story(1)}${group(ask)}`;
       case 20:
+        if (prism) return `${feature(advisorPhoto, 'Investment team', 'Talk to an advisor', 52)}
+          ${section('Market commentary')}${story(0)}${story(1)}${story(2)}`;
+        if (horizon) return `${feature(advisorPhoto, 'AFC investment team', 'Market commentary')}
+          ${story(0)}${story(1)}${story(2)}${group(advisorLink)}`;
         return `${lead('Market commentary from AFC’s investment team.')}
           ${featuredStory()}${story(1)}${story(2)}${group(advisorLink)}`;
       case 21:
-        return `${lead('See how costs, trade and company results affect different industries.')}
+        if (prism) return `${feature('breadth.png', 'Market analysis', 'Industry research')}
+          <div class="ed-sectorlist">${story(1)}${story(3)}${story(4)}</div>${group(storyLink)}`;
+        if (horizon) return `${feature('earnings.jpg', 'Equities · 12 Oct 2026', afcStories[1].title, 51, 1)}
+          ${story(3)}${story(4)}${group(storyLink)}`;
+        return `${photograph(officePhoto)}${lead('What shapes an industry?')}
           ${story(1)}${story(3)}${story(4)}${group(storyLink)}`;
       case 22:
-        return `${featuredStory()}${[1, 2, 3, 4].map(story).join('')}
-          ${openLink('/resources/category/blog/', 'All articles on the AFC website')}`;
+        if (prism) return `${storyCards([0, 1])}${[2, 3, 4].map(story).join('')}${articlesLink}`;
+        if (horizon) return `${featuredStory()}${storyCards([1, 2])}${story(3)}${story(4)}${articlesLink}`;
+        return `${featuredStory()}${[1, 2, 3, 4].map(story).join('')}${articlesLink}`;
       case 23:
+        if (prism) return `${feature(cityPhoto, 'Beirut · Since 1974', 'Who we are', 24)}
+          ${companyTiles()}${group(why, governance, career)}`;
+        if (horizon) return `${feature('horizon.png', 'Beirut · Since 1974', 'Who we are', 24)}
+          ${pair([[25, 'History', 'history'], [26, 'Why AFC', 'compass']])}
+          ${group(action(27, 'Senior management', 'Meet the leadership team', 'users'), governance, career)}`;
         return `${feature('beirut-waterfront.jpg', 'Beirut · Since 1974', 'Who we are', 24)}
-          ${group(action(26, 'Why AFC', 'Markets, technology and advice', 'compass'))}
-          ${company}${group(action(29, 'Careers', '', 'briefcase-business'))}`;
-      case 24:
-        return `${lead('Arab Finance Corporation was founded in Beirut in 1974.')}
-          <p>We help individuals and institutions access global markets, manage portfolios and raise capital.</p>
-          ${shot('beirut-waterfront.jpg', 'Illustration of the Beirut waterfront')}${company}
-          ${openLink('/who-we-are/', 'About AFC on the website')}`;
-      case 25:
-        return `<figure>${shot('beirut-history.jpg')}<figcaption>Beirut in the 1970s · Illustration</figcaption></figure>
-          <div class="ed-timeline">
-          <div><b>1974</b><strong>AFC opens in Beirut</strong><p>AFC becomes Lebanon’s first registered financial institution.</p></div>
-          <div><b>2008</b><strong>BeirutTrader launches</strong><p>Clients gain online access to the Beirut Stock Exchange.</p></div>
-          <div><b>Today</b><strong>Local and global markets</strong><p>AFC offers trading, portfolio management and corporate finance advice.</p></div>
-          </div>${group(action(17, 'Our services', '', 'briefcase-business'))}`;
-      case 26:
-        return `${lead('Work with a local team across Lebanese and international markets.')}
-          ${facts([
-            ['Specialists you can reach', 'Discuss your portfolio with AFC’s Advisory Desk or speak directly to the trading desk.'],
-            ['Access across markets', 'Trade shares in Beirut or explore global bonds, currencies and commodities.'],
-            ['Local oversight', 'Banque du Liban regulates AFC. The Banking Control Commission and the Capital Markets Authority supervise its activities.']
-          ])}
-          ${group(advisorLink, action(18, 'Online trading', 'Compare platforms', 'monitor'))}
-          ${openLink('/why-afc/', 'Why AFC on the website')}`;
-      case 27:
-        return `<div class="ed-people">${[
-          ['MW', 'Michel Wazir', 'Chairman and General Manager', 'Michel has worked in private banking and wealth management in Lebanon and Switzerland.'],
-          ['EM', 'Emile Mehanna', 'Chief Executive Officer', 'Emile helped launch AFC’s research, portfolio management and online trading services.']
-        ].map(([initials, name, role, bio]) => `<article><header><span aria-hidden="true">${initials}</span>
-          <div><strong>${name}</strong><small>${role}</small></div></header><p>${bio}</p></article>`).join('')}</div>
-          ${openLink('/who-we-are/', 'Full management profiles')}`;
-      case 28:
-        return `${lead('The board sets AFC’s direction and oversees how management protects shareholder rights.')}
-          ${facts([
-            ['Board of Directors', 'Shareholders elect four directors for three-year terms.'],
-            ['Management oversight', 'Directors review management decisions, internal controls and risk limits.'],
-            ['Committees', 'Each committee follows a charter and records its decisions for board review.']
-          ])}
-          ${openLink('/integrity-compliance/', 'Integrity and compliance policy')}
-          ${openLink('/who-we-are/', 'Governance framework')}`;
-      case 29:
-        return `${feature('careers.jpg', 'Careers at AFC', 'Join our team')}
-          ${lead('AFC welcomes recent graduates and experienced professionals.')}
-          <p>Prepare a CV and a one-page cover letter. Visit the careers page for current application instructions.</p>
-          ${openLink('/careers/', 'Visit AFC careers')}`;
-      case 30:
-        return `${group(contact, action(31, 'Account access', 'Sign-in help and email codes', 'key-round'),
-          action(49, 'Statements', 'Find and download a valuation', 'file-text'))}
-          ${section('More ways to get help')}
-          ${group(advisorLink, action(31, 'Frequently asked questions', 'Browse common questions', 'circle-help'), ask)}`;
+          ${group(why)}${company}${group(career)}`;
+      case 24: {
+        const history = 'Arab Finance Corporation was founded in Beirut in 1974.';
+        const text = '<p>We help individuals and institutions access global markets, manage portfolios and raise capital.</p>';
+        const site = openLink('/who-we-are/', 'About AFC on the website');
+        if (prism) return `${stats([['1974', 'Founded'], ['Beirut', 'Head office']])}
+          ${photograph(officePhoto)}${lead('Arab Finance Corporation')}${text}${company}${site}`;
+        if (horizon) return `${feature(cityPhoto, 'Beirut · Since 1974', 'Arab Finance Corporation')}
+          ${text}${company}${site}`;
+        return `${lead(history)}${text}${shot('beirut-waterfront.jpg', 'Illustration of the Beirut waterfront')}${company}${site}`;
+      }
+      case 25: {
+        const moments = [
+          ['1974', 'AFC opens in Beirut', 'AFC becomes Lebanon’s first registered financial institution.', 'beirut-history.jpg'],
+          ['2008', 'BeirutTrader launches', 'Clients gain online access to the Beirut Stock Exchange.', 'beirut-waterfront.jpg'],
+          ['Today', 'Local and global markets', 'AFC offers trading, portfolio management and corporate finance advice.', officePhoto]
+        ];
+        const photo = `<figure>${shot('beirut-history.jpg')}<figcaption>Beirut in the 1970s · Illustration</figcaption></figure>`;
+        return `${prism ? '' : photo}
+          <div class="ed-timeline">${moments.map(([year, title, detail, image]) =>
+            `<div>${prism ? shot(image) : ''}<b>${year}</b><strong>${title}</strong><p>${detail}</p></div>`
+          ).join('')}</div>
+          ${prism ? '<p class="ed-note">Historical scene shown as an illustration.</p>' : ''}
+          ${group(services)}`;
+      }
+      case 26: {
+        const title = 'Local expertise, global markets';
+        const benefits = facts([
+          ['Advisory access', 'Discuss your portfolio with an advisor or speak directly to the trading desk.'],
+          ['Global reach', 'Trade shares in Beirut or explore global bonds, currencies and commodities.'],
+          ['Local oversight', 'Banque du Liban regulates AFC. The Banking Control Commission and the Capital Markets Authority supervise its activities.']
+        ]);
+        const help = pair([[52, 'Advisor', 'headphones'], [18, 'Trading', 'monitor']]);
+        const site = openLink('/why-afc/', 'Why AFC on the website');
+        if (prism) return `${tiles([[52, 'Advisor', advisorPhoto], [18, 'Trading', 'earnings.jpg']])}${benefits}${site}`;
+        if (horizon) return `${feature('beirut-waterfront.jpg', 'Our approach', title)}${benefits}${help}${site}`;
+        return `${lead(title)}${photograph(advisorPhoto)}${benefits}${group(advisorLink, trading)}${site}`;
+      }
+      case 27: {
+        const profiles = openLink('/who-we-are/', 'Full management profiles');
+        if (prism) return `${team}${photograph(officePhoto)}${profiles}`;
+        if (horizon) return `${feature('why-afc.jpg', 'Arab Finance Corporation', 'Our leadership')}${team}${profiles}`;
+        return `${photograph('why-afc.jpg')}${team}${profiles}`;
+      }
+      case 28: {
+        const oversight = 'The board sets AFC’s direction and protects shareholder rights.';
+        const duties = facts([
+          ['Board of Directors', 'Shareholders elect four directors for three-year terms.'],
+          ['Management oversight', 'Directors review management decisions, internal controls and risk limits.'],
+          ['Committees', 'Each committee follows a charter and records its decisions for board review.']
+        ]);
+        const policies = openLink('/integrity-compliance/', 'Integrity and compliance policy') +
+          openLink('/who-we-are/', 'Governance framework');
+        if (prism) return `${feature(officePhoto, 'Board oversight', 'How AFC is governed')}
+          ${stats([['4', 'Directors'], ['3 years', 'Term of office']])}
+          ${duties}${policies}`;
+        if (horizon) return `${feature('why-afc.jpg', 'Governance', 'Board oversight')}
+          ${lead(oversight)}${duties}${policies}`;
+        return `${lead(oversight)}${photograph(officePhoto)}${duties}${policies}`;
+      }
+      case 29: {
+        const title = 'Join our team';
+        const invitation = 'AFC welcomes recent graduates and experienced professionals.';
+        const instructions = facts([['What to send', 'Prepare your CV and a one-page cover letter.']]);
+        const site = openLink('/careers/', 'Visit AFC careers');
+        if (prism) return `${lead(invitation)}${photograph('careers.jpg')}
+          ${section('Your application')}${stats([['CV', 'Experience'], ['1 page', 'Cover letter']])}${site}`;
+        return `${feature('careers.jpg', 'Careers at AFC', title)}${lead(invitation)}${instructions}${site}`;
+      }
+      case 30: {
+        const accounts = action(31, 'Account access', 'Sign-in help and email codes', 'key-round');
+        const statements = action(49, 'Statements', 'Find and download a valuation', 'file-text');
+        const faq = action(31, 'Frequently asked questions', 'Browse common questions', 'circle-help');
+        if (prism) return `${links([[32, 'Contact', 'phone'], [31, 'Sign-in help', 'key-round'], [49, 'Statements', 'files']])}
+          ${section('Speak to the team')}${feature(advisorPhoto, 'Advisory Desk', 'Talk to an advisor', 52)}
+          ${group(faq, ask)}`;
+        if (horizon) return `${feature(advisorPhoto, 'Contact AFC', 'How can we help?', 32)}
+          ${pair([[31, 'Sign-in', 'key-round'], [49, 'Statements', 'files']])}
+          ${group(advisorLink, faq, ask)}`;
+        return `${group(contact, accounts, statements)}${section('More ways to get help')}
+          ${feature(advisorPhoto, 'Advisory Desk', 'Talk to an advisor', 52)}${group(faq, ask)}`;
+      }
       case 31:
-        return `<div class="ed-questions">${afcHelp.map(([title, body, route, label], index) =>
-          `<details ${index === 0 ? 'open' : ''}><summary>${title} ${icon('chevron-down', 18)}</summary>
-            <p>${body}</p><button data-go="${route}">${label} ${icon('arrow-right', 16)}</button></details>`
-        ).join('')}</div>${cta(39, 'Ask AFC')}${group(contact)}`;
+        if (horizon) return `${feature('why-afc.jpg', 'Text or voice', 'Ask AFC', 39)}${questions}${group(contact)}`;
+        if (prism) return `${links([[2, 'Sign-in', 'key-round'], [49, 'Statements', 'files'], [39, 'Ask AFC', 'message-circle']])}
+          ${questions}${group(contact)}`;
+        return `${questions}${cta(39, 'Ask AFC')}${group(contact)}`;
       case 32:
-        return `${group(advisorLink)}
-          ${desk('Trading Desk', '+961 1 379 159', 'info@afc.com.lb')}
-          ${desk('Online trading', '+961 1 995 992', 'info@afc.trade')}
-          ${section('Beirut office')}
-          <p>New Starco Building, 4th floor<br>Mena El Hosn, Beirut, Lebanon</p>
-          ${openLink('https://www.google.com/maps/search/?api=1&query=Arab+Finance+Corporation+New+Starco+Beirut', 'Open in Google Maps')}
-          ${openLink('/contact/', 'Request a callback on AFC’s website')}`;
-      case 51:
-        return `<article class="ed-reader">
-          <span class="ed-meta">${article.topic} · ${article.date}</span>
-          <h2>${article.title}</h2>
-          ${article.photo ? shot(article.photo) : ''}
+        if (prism) return `${feature(cityPhoto, 'Head office', 'Beirut, Lebanon')}${desks}${group(advisorLink)}${office}${callBack}`;
+        if (horizon) return `${feature(cityPhoto, 'Beirut · Mena El Hosn', 'New Starco Building')}
+          ${desks}${group(advisorLink)}${office}${callBack}`;
+        return `${group(advisorLink)}${desks}${section('Visit AFC')}${photograph(cityPhoto)}${office}${callBack}`;
+      case 51: {
+        const meta = article.topic + ' · ' + article.date;
+        const image = article.photo || (selectedStory === 3 ? cityPhoto : officePhoto);
+        const header = classic ? `<span class="ed-meta">${meta}</span><h2>${article.title}</h2>${shot(image)}` :
+          feature(image, meta, article.title);
+        const source = openLink('/resources/' + article.path + '/', 'Read the original AFC article');
+        return `<article class="ed-reader">${header}
           ${article.paragraphs.map(text => `<p>${text}</p>`).join('')}
-          ${openLink('/resources/' + article.path + '/', 'Read the original AFC article')}</article>
-          ${section('Related reading')}${story(selectedStory === 0 ? 2 : 0)}`;
-      case 52:
-        return `${feature('why-afc.jpg', 'Advisory Desk', 'Talk to an advisor')}
-          ${lead('Ask for a portfolio review or discuss a particular holding with the team.')}
-          ${desk('Direct contact', '+961 1 379 159', 'advisory@afc.com.lb')}
-          ${openLink('/contact/', 'Request a callback on AFC’s website')}
-          ${group(action(20, 'Market commentary', 'Read insights from AFC', 'newspaper'), contact)}`;
-      case 53:
-        return `${feature('why-afc.jpg', 'AFC services', service.title)}
-          ${lead(service.intro)}${facts(service.sections)}
-          ${cta(selectedService === 1 ? 52 : 32, selectedService === 1 ? 'Talk to an advisor' : 'Contact AFC')}
-          ${openLink(service.path, 'Service details on the AFC website')}`;
+          ${source}</article>${section('Related reading')}${story(selectedStory === 0 ? 2 : 0)}`;
+      }
+      case 52: {
+        const follow = group(action(20, 'Market commentary', 'Read insights from AFC', 'newspaper'), contact);
+        const intro = 'Ask for a portfolio review or discuss a particular holding with the team.';
+        if (prism) return `${lead('AFC Advisory Desk')}${deskContact}${callBack}
+          ${section('Research')}${featuredStory()}${follow}`;
+        const photo = feature(advisorPhoto, 'Advisory Desk', 'Talk to an advisor');
+        if (horizon) return `${photo}${deskContact}${callBack}<p>${intro}</p>${follow}`;
+        return `${photo}${lead(intro)}${deskContact}${callBack}${follow}`;
+      }
+      case 53: {
+        const banner = feature(['breadth.png', advisorPhoto, officePhoto][selectedService], 'AFC services', service.title);
+        const intro = lead(service.intro);
+        const contactTeam = cta(selectedService === 1 ? 52 : 32, selectedService === 1 ? 'Talk to an advisor' : 'Contact AFC');
+        const site = openLink(service.path, 'Service details on the AFC website');
+        if (prism) return `${banner}${contactTeam}${facts(service.sections)}${intro}${site}`;
+        if (horizon) return `${banner}<p>${service.intro}</p>${facts(service.sections)}${contactTeam}${site}`;
+        return `${banner}${intro}${facts(service.sections)}${contactTeam}${site}`;
+      }
       default:
         return '';
     }

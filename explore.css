@@ -7,7 +7,7 @@
 .ed-view svg {flex:none}
 .ed-view button:hover:not(.ui-action), .ed-external:hover {opacity:.8}
 .ed-view img {display:block; object-fit:cover; width:100%; height:100%}
-.ed-view>img, .ed-view figure img, .ed-reader img {height:144px; border-radius:var(--radius); margin:16px 0}
+.ed-view>img, .ed-view figure img, .ed-reader>img {height:144px; border-radius:var(--radius); margin:16px 0}
 .ed-view figure img {margin:0 0 7px; height:174px}
 .ed-view figcaption {font-size:14px; color:var(--sub)}
 .ed-view .ed-meta {display:block; font-size:13px; letter-spacing:1.05px; color:var(--accent); text-transform:uppercase; margin-bottom:6px; line-height:1.24}
@@ -57,7 +57,7 @@
 .ed-feature+.ed-story, .ui-title+.ed-story {padding-top:3px}
 .ed-story img {width:84px; height:87px; flex:none; border-radius:calc(var(--radius) - 4px)}
 .ed-reader h2 {margin:6px 0 15px}
-.ed-reader img {height:180px}
+.ed-reader>img {height:180px}
 .ed-reader p {color:var(--ink); font-size:18px; line-height:1.5}
 .ed-reader .ed-external {border-bottom:1px solid var(--line); padding-bottom:13px}
 .ed-questions {margin-bottom:20px}
@@ -85,64 +85,158 @@
 .ed-timeline b {display:block; font-size:17px; color:var(--accent); margin-bottom:6px; letter-spacing:.2px}
 .ed-timeline p {margin-bottom:0}
 
-/* Horizon pairs full-width photography with unboxed navigation. */
-.horizon .ed-feature {margin:0 -20px 24px; width:calc(100% + 40px); min-height:235px; padding:24px; border-radius:0 0 32px 32px}
-.horizon .ed-discover .ed-feature, .horizon .ed-view-16 .ed-feature {width:100%; min-height:195px; margin:0 0 14px; border-radius:var(--radius)}
-.horizon .ed-feature .ed-caption strong {font-size:27px; letter-spacing:-1px}
-.horizon .ed-caption::before {content:""; display:block; width:32px; height:2px; background:#deb878; margin-bottom:10px}
+.ed-strip {height:118px; overflow:hidden; margin:0 0 18px; border-radius:var(--radius)}
+.ed-strip img {object-position:center 44%}
+.ed-tiles, .ed-covers {display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:13px; margin-bottom:17px}
+.ed-tiles button, .ed-covers button {display:flex; flex-direction:column; overflow:hidden; min-width:0; border-radius:var(--radius); background:var(--panel)}
+.ed-tiles img, .ed-covers img {height:108px; flex:none}
+.ed-tiles button span {display:flex; align-items:center; justify-content:space-between; width:100%; padding:13px; color:var(--ink)}
+.ed-tiles svg {color:var(--ed-blue)}
+.ed-covers .ed-meta {margin:11px 11px 5px; font-size:12px}
+.ed-covers strong {padding:0 11px 14px; font-size:15px; line-height:1.27}
+.ed-links {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-bottom:20px}
+.ed-links button {display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; min-height:84px; border-radius:var(--radius); background:var(--panel); color:var(--ed-blue)}
+.ed-links strong {font-size:13.5px; color:var(--ink); text-align:center}
+.ed-stats {display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:0 0 18px}
+.ed-stats span {display:flex; flex-direction:column; padding:16px; background:var(--panel); border-left:3px solid var(--ed-blue); border-radius:0 var(--radius) var(--radius) 0; color:var(--sub); font-size:15px}
+.ed-stats b {color:var(--ink); font-size:26px; letter-spacing:-1px}
+
+/* Classic keeps a short photographic masthead above inset, bordered groups. */
+.classic .ed-feature {min-height:165px}
+.classic .ed-view-15 .ed-feature {min-height:152px; margin-bottom:12px}
+.classic .ed-view-15 .ed-row {padding-block:11px}
+.classic .ed-facts {border-radius:var(--radius); padding:0 16px; background:var(--panel); border:1px solid var(--line)}
+.classic .ed-facts>div:first-child {border-top:none}
+.classic .ed-view-29 .ed-feature {min-height:233px}
+.classic .ed-view-32 .ed-strip {height:98px; margin:0 0 10px}
+.classic .ed-view-30 .ed-feature {min-height:130px}
+.classic .ed-view-17 .ed-row {padding-block:10px}
+.classic .ed-view-18 .ed-strip {height:85px}
+.classic .ed-view-18 .ed-platform {padding-block:15px 5px}
+.classic .ed-view-25 figure img {height:140px}
+.classic .ed-view-28 .ed-external, .classic .ed-view-29 .ed-external, .classic .ed-view-27 .ed-external {
+  padding-inline:14px; border-radius:var(--radius); background:var(--panel); border:1px solid var(--line); margin-bottom:9px; justify-content:space-between
+}
+
+.horizon .ed-view {--ed-blue:var(--accent)}
+.horizon .ed-feature {margin:-8px -20px 24px; width:calc(100% + 40px); min-height:256px; padding:26px 22px; border-radius:0 0 30px 30px}
+.horizon .ed-discover .ed-feature, .horizon .ed-view-16 .ed-feature:last-of-type {width:100%; min-height:182px; margin:0 0 18px; border-radius:var(--radius)}
+.horizon .ed-feature .ed-caption strong {font-size:29px; line-height:1.1; letter-spacing:-1.03px; text-wrap:balance}
+.horizon .ed-feature .ed-meta {margin-bottom:10px; color:#f8dfb0}
+.horizon .ed-caption::before {content:""; display:block; width:34px; height:2px; background:#deb878; margin-bottom:11px}
 .horizon .ed-next {color:var(--navy); background:#ecdbb9; border:none; width:40px; height:40px}
 .horizon .ed-list {padding:0; background:none; border:none; margin-block:0}
 .horizon .ed-row {padding:16px 0; border-bottom:1px solid var(--line)}
 .horizon .ed-row+.ed-row {border-top:none}
 .horizon .ed-mark {width:44px; height:44px; border-radius:50%}
-.horizon .ed-pair button {display:flex; gap:10px; padding:15px 13px; border-radius:30px}
+.horizon .ed-pair button {display:flex; gap:8px; padding:14px 12px; border-radius:30px}
 .horizon .ed-pair button>svg:last-child {margin-left:auto}
-.horizon .ed-view .ed-lead {font-size:23px; letter-spacing:-.72px; margin:3px 0 20px}
-.horizon .ed-reader h2 {font-size:28px; letter-spacing:-.9px}
-.horizon .ed-reader img, .horizon .ed-view figure img {width:calc(100% + 40px); margin-inline:-20px; border-radius:0; height:214px}
+.horizon .ed-view .ed-lead {font-size:22px; letter-spacing:-.72px; margin:3px 0 20px; text-wrap:balance}
+.horizon .ed-reader p:first-of-type {font-size:21px; line-height:1.4; margin-bottom:16px}
+.horizon .ed-reader {margin-inline:-20px; padding-inline:20px}
+.horizon .ed-view figure {margin:-8px -20px 0}
+.horizon .ed-view figure img {margin:0 0 8px; border-radius:0; height:238px}
+.horizon .ed-view figcaption {padding-inline:20px}
 .horizon .ed-facts>div {position:relative; border-top:none; padding:3px 0 4px 18px}
 .horizon .ed-facts>div::before {content:""; position:absolute; inset:5px auto 22px 0; width:3px; border-radius:4px; background:var(--gold)}
-.horizon .ed-story img {order:-1; height:108px; width:97px}
-.horizon .ed-people article:first-child, .horizon .ed-platform:first-of-type {background:var(--navy); color:white; border:0}
-.horizon .ed-people article:first-child :is(p,small), .horizon .ed-platform:first-of-type p {color:#d9dfef}
-.horizon .ed-people article:first-child header>span {background:#344568; color:#f4daaf}
-.horizon .ed-platform:first-of-type .ed-external {color:#f4daaf; border-color:#ffffff40}
-.horizon .ed-platform:first-of-type .ed-external svg {color:inherit}
+.horizon .ed-story img {order:-1; height:104px; width:95px}
+.horizon .ed-people article {padding:0 0 16px; background:none; border:none; border-bottom:1px solid var(--line); border-radius:0}
+.horizon .ed-people header>span {display:none}
+.horizon .ed-people strong {font-size:22px}
+.horizon .ed-people small {color:var(--accent); font-size:16px}
+.horizon .ed-people p {margin-top:8px}
 .horizon .ed-questions {padding:0; border:none; background:none}
-.horizon .ed-questions details {padding:19px}
+.horizon .ed-questions details {padding:16px}
 .horizon .ed-questions details[open] {background:var(--soft); border-radius:var(--radius); border:none; padding-bottom:10px}
 .horizon .ed-questions details[open]+details {border:none}
+.horizon .ed-view-16 .ed-feature:first-of-type {min-height:210px}
+.horizon .ed-view-17 .ed-feature, .horizon .ed-view-18 .ed-feature, .horizon .ed-view-28 .ed-feature, .horizon .ed-view-31 .ed-feature {min-height:190px}
+.horizon .ed-view-17 .ed-row, .horizon .ed-view-52 .ed-row {padding-block:11px}
+.horizon .ed-view-20 .ed-feature {min-height:205px}
+.horizon .ed-view-22 .ed-feature {min-height:210px}
+.horizon .ed-view-22 .ed-covers img {height:108px}
+.horizon .ed-view-29 .ed-feature {min-height:310px}
+.horizon .ed-view-29 .ed-external, .horizon .ed-view-52>.ed-external {
+  padding:13px 18px; border-radius:26px; background:var(--action); color:var(--actiontext); width:max-content; margin-bottom:16px
+}
+.horizon .ed-view-29 .ed-external svg, .horizon .ed-view-52>.ed-external svg {color:inherit}
 .horizon .ed-view-32 .ed-list {margin-bottom:16px}
+.horizon .ed-links button {background:none; gap:9px}
+.horizon .ed-links svg {width:46px; height:46px; background:var(--soft); border-radius:50%; padding:11px}
+.horizon .ed-covers {gap:16px}
+.horizon .ed-covers button {background:none; border-radius:0}
+.horizon .ed-covers img {height:130px; border-radius:var(--radius)}
+.horizon .ed-covers .ed-meta {margin-inline:0}
+.horizon .ed-covers strong {padding:0 0 8px; font-size:16px}
+.horizon .ed-desk {position:relative; padding:16px 20px; border-radius:var(--radius); box-shadow:0 7px 19px #1519320a}
+.horizon .ed-feature+.ed-desk {margin:-51px 0 15px}
+.horizon .ed-desk strong {font-size:18px}
+.horizon .ed-view-32 .ed-feature, .horizon .ed-view-52 .ed-feature {padding-bottom:54px}
+.horizon .ed-view-24>p {font-size:20px; line-height:1.36; color:var(--ink)}
+.horizon .ed-view-18 .ed-platform {background:none; border-radius:0; border:0; border-bottom:1px solid var(--line); padding:0 0 10px}
+.horizon .ed-platform .ed-external {border-top:none; padding-top:0; margin:0; color:var(--accent)}
+.horizon .ed-timeline>div {padding:10px 0 13px 86px; border:none; border-top:1px solid var(--line)}
+.horizon .ed-timeline b {position:absolute; left:0; top:8px; font-size:21px; font-variant-numeric:tabular-nums}
+.horizon .ed-timeline>div::before {display:none}
+.horizon .ed-timeline {margin-left:0}
 
-/* Prism keeps text beside the image and aligns its lists on a single axis. */
-.prism .ed-feature {background:transparent; color:var(--ink); align-items:stretch; min-height:156px; padding:0; gap:16px; border-radius:0; margin:0 0 18px}
+.prism .ed-view {--ed-blue:#285caa; --ed-tint:#dceafb}
+.prism.dark .ed-view {--ed-blue:#9fc7ff; --ed-tint:#22385b}
+.prism .ed-meta, .prism .ed-mark, .prism .ed-desk button svg, .prism .ed-external svg {color:var(--ed-blue)}
+.prism .ed-feature {background:var(--panel); color:var(--ink); align-items:stretch; min-height:153px; padding:0; gap:4px; border-radius:16px; margin:0 0 16px}
 .prism .ed-feature::before {display:none}
-.prism .ed-feature img {position:static; order:2; z-index:auto; width:116px; height:auto; object-fit:cover; border-radius:var(--radius)}
-.prism .ed-caption {display:flex; flex-direction:column; justify-content:center; padding:9px 0; border-block:1px solid var(--line)}
-.prism .ed-caption strong {font-size:23px; line-height:1.22; letter-spacing:-.65px}
-.prism .ed-feature .ed-meta {color:var(--accent); font-size:12px}
-.prism .ed-next {position:absolute; right:8px; bottom:8px; color:var(--navy); background:#fffffff0; height:32px; width:32px}
-.prism .ed-story img {height:68px; width:68px}
+.prism .ed-feature img {position:static; order:2; z-index:auto; width:125px; height:auto; object-fit:cover; clip-path:polygon(19% 0,100% 0,100% 100%,0 100%)}
+.prism .ed-caption {display:flex; flex-direction:column; justify-content:center; padding:17px 0 17px 17px}
+.prism .ed-caption strong {font-size:22px; line-height:1.22; letter-spacing:-.65px}
+.prism .ed-feature .ed-meta {color:var(--ed-blue); font-size:12px}
+.prism .ed-next {position:absolute; z-index:1; right:10px; bottom:10px; color:var(--navy); background:#fffffff0; height:32px; width:32px}
+.prism .ed-story img {height:72px; width:72px}
 .prism .ed-row {padding-block:15px; gap:11px}
-.prism .ed-mark {background:transparent; width:24px; height:26px; color:var(--ink)}
+.prism .ed-mark {background:transparent; width:24px; height:26px}
 .prism .ed-list, .prism .ed-questions, .prism .ed-platform, .prism .ed-people article, .prism .ed-desk {border:0; padding-inline:0; border-radius:0; background:none; border-bottom:1px solid var(--line)}
 .prism .ed-list {margin:0 0 16px}
-.prism .ed-row strong {font-size:16px}
 .prism .ed-list+.ed-list {margin-top:-16px}
+.prism .ed-list .ed-row strong {font-size:16px}
 .prism .ed-search {border:none}
-.prism .ed-pair button {display:flex; align-items:center; gap:8px; padding:15px; background:var(--panel); color:var(--ink); border:1px solid var(--line)}
-.prism .ed-pair button>svg:first-child {color:var(--ink)}
-.prism .ed-pair button>svg:last-child {margin-left:auto; color:var(--accent)}
-.prism .ed-platform {padding-top:4px}
-.prism .ed-platform .ed-mark {height:38px}
-.prism .ed-platform .ed-external {border:0; padding-top:0; margin-top:5px}
-.prism .ed-people article {padding-block:8px 20px}
-.prism .ed-people header>span {border-radius:9px}
-.prism .ed-view .ed-lead {font:20px/1.36 var(--body); letter-spacing:0; color:var(--sub)}
-.prism .ed-facts>div {display:grid; grid-template-columns:115px 1fr; gap:14px; padding:18px 0}
+.prism .ed-platform .ed-mark {display:none}
+.prism .ed-platforms {display:grid; grid-template-columns:85px minmax(0,1fr); margin-bottom:16px; row-gap:15px}
+.prism .ed-platforms .ed-strip {height:100%; margin:0; border-radius:var(--radius) 0 0 var(--radius)}
+.prism .ed-platforms .ed-strip img {width:85px; max-height:221px}
+.prism .ed-platform {margin:0; padding:14px 13px 8px; border:0; background:var(--panel); border-radius:0 var(--radius) var(--radius) 0}
+.prism .ed-platform>strong {line-height:1.25}
+.prism .ed-platform p {margin:6px 0 4px; font-size:16px}
+.prism .ed-platform .ed-external {margin:0; padding-top:0; color:var(--ed-blue)}
+.prism .ed-people {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+.prism .ed-people article {padding:16px; background:var(--panel); border-radius:var(--radius); border:none}
+.prism .ed-people header {display:grid; gap:15px}
+.prism .ed-people header>span {border-radius:12px; color:var(--ed-blue); background:var(--ed-tint); height:48px; width:48px}
+.prism .ed-people header small {min-height:42px}
+.prism .ed-people header strong {font-size:16px}
+.prism .ed-people article p {font-size:16px; padding-top:13px; border-top:1px solid var(--line); margin-top:9px}
+.prism .ed-view .ed-lead {font:700 21px/1.3 var(--heading); letter-spacing:-.65px; color:var(--ink); text-wrap:balance}
+.prism .ed-facts>div {display:grid; grid-template-columns:116px 1fr; gap:14px; padding:18px 0}
 .prism .ed-facts strong {font-size:15px}
 .prism .ed-facts p {margin:0}
-.prism .ed-timeline {margin-left:0}
-.prism .ed-timeline>div {display:grid; grid-template-columns:75px 1fr; gap:5px; border:0; border-top:1px solid var(--line); padding:17px 0}
+.prism .ed-timeline {margin:0}
+.prism .ed-timeline>div {display:grid; grid-template-columns:96px 1fr; gap:5px 14px; border:0; padding:12px; background:var(--panel); border-radius:var(--radius); margin-bottom:12px}
 .prism .ed-timeline>div::before {display:none}
-.prism .ed-timeline p {margin:0; grid-column:2}
+.prism .ed-timeline img {grid-row:1/4; border-radius:8px; height:125px}
+.prism .ed-timeline b {margin:0; color:var(--ed-blue)}
+.prism .ed-timeline p {margin:0; grid-column:2; font-size:16px}
+.prism .ed-view-16 .ed-tiles img, .prism .ed-view-17 .ed-tiles img {height:141px}
+.prism .ed-view-29 .ed-strip {height:219px}
+.prism .ed-view-26 .ed-tiles img {height:120px}
+.prism .ed-desk {display:grid;grid-template-columns:115px 1fr; gap:0 12px;align-items:center;padding:9px 0}
+.prism .ed-desk strong {grid-row:1/3; margin:0; font-size:15px}
+.prism .ed-desk button {font-size:16px; min-height:40px}
+.prism .ed-sectorlist .ed-story {padding:16px; background:var(--panel); border:none; margin-bottom:11px; border-radius:var(--radius)}
+.prism .ed-view-52 .ed-desk {background:var(--panel); padding:12px; border-radius:var(--radius)}
+.prism .ed-view-52 .ed-desk strong {font-size:14px}
+.prism .ed-view-52 .ed-external {color:var(--ed-blue)}
+.prism .ed-reader p:first-of-type {padding:16px; background:var(--ed-tint); border-radius:var(--radius); font-size:17px}
+.prism .ed-reader .ed-feature img {height:auto; border-radius:0; margin:0}
+.prism .ed-view-53 .ui-action {margin-bottom:15px}
+.prism .ed-view-53 .ed-lead {font:17px/1.34 var(--body); letter-spacing:0; color:var(--sub)}
+.prism .ed-questions details[open] {padding:15px 15px 10px; background:var(--ed-tint); border-radius:var(--radius); border:none}
+.prism .ed-questions details[open]+details {border-top:none}
+.prism .ed-questions details[open] button {color:var(--ed-blue)}
