@@ -56,7 +56,7 @@ const afcStories = [
 const afcServices = [
   {
     title: 'Financial markets', icon: 'chart-no-axes-combined', path: '/financial-markets-trading/',
-    summary: 'Trade through AFC online or by phone.',
+    summary: 'Trade online or by phone.',
     intro: 'Access local and international markets through the trading desk or an online platform.',
     sections: [
       ['Investments', 'Shares, bonds, exchange-traded funds and mutual funds.'],
@@ -66,7 +66,7 @@ const afcServices = [
   },
   {
     title: 'Advisory & asset management', icon: 'chart-pie', path: '/advisory-and-asset-management/',
-    summary: 'Choose how your portfolio is managed.',
+    summary: 'Choose who manages your portfolio.',
     intro: 'Work with an advisor to decide how involved you want to be in your day-to-day investment decisions.',
     sections: [
       ['Advisory', 'Talk through your goals and review your options with an AFC specialist. You make the investment decisions.'],
@@ -86,11 +86,12 @@ const afcServices = [
 ];
 
 const afcHelp = [
-  ['How do I sign in?', 'Choose Client sign-in, enter the email registered with AFC and paste the six-digit code from your inbox.', 2, 'Go to sign-in'],
-  ['Where is my statement?', 'Open Portfolio and choose your account. Under Statements, select a valuation date to read the PDF or save a copy.', 49, 'View statements'],
-  ['What does the valuation date mean?', 'It tells you when AFC calculated the figures in your statement. Prices can change between valuations.', 5, 'View portfolio'],
+  ['How do I sign in?', 'Enter your username and password on the first screen. Then enter the six-digit code sent to your email.', 1, 'Go to sign-in'],
+  ['Where is my valuation PDF?', 'Choose an account in Portfolio and open Latest valuation. You can view or download the latest portfolio valuation validated by AFC.', 49, 'Latest valuation'],
+  ['How is my return measured?', 'Your return excludes deposits and withdrawals. If the only change is a $100 deposit, your balance rises by $100 and your return is 0%.', 48, 'View performance'],
+  ['Can I estimate my car payment?', 'Enter the car price, down payment and term in the calculator. If you apply, the form keeps those details for you.', 33, 'Estimate my payment'],
   ['How can I hide my balance?', 'Tap the eye beside your balance to hide the amounts. Tap it again to show them.', 7, 'See hidden balances'],
-  ['How do I request a portfolio review?', 'Contact the Advisory Desk to arrange a time to discuss your account.', 52, 'Contact the desk']
+  ['Can I request a portfolio review?', 'Contact the Advisory Desk to arrange a time to discuss your account.', 52, 'Contact the desk']
 ];
 
 let selectedStory = 0;
@@ -101,12 +102,17 @@ document.addEventListener('click', event => {
   const link = event.target.closest('.device [data-go]');
   if (link?.dataset.go === '51') selectedStory = Number(link.dataset.edArticle || 0);
   if (link?.dataset.go === '53') selectedService = Number(link.dataset.edService || 0);
+  if (link?.matches('.ed-search-launch')) {
+    const column = [...document.querySelectorAll('.device')].indexOf(link.closest('.device'));
+    requestAnimationFrame(() => document.querySelectorAll('.ed-search input')[column]?.focus({preventScroll:true}));
+  }
 }, true);
 
 document.addEventListener('input', event => {
   if (!event.target.matches('.device .ed-search input')) return;
   const view = event.target.closest('.ed-view');
-  const query = event.target.value.trim().toLowerCase();
+  const query = event.target.value.trim().toLowerCase()
+    .replace(/^(statements|valuations|pv)$/, 'valuation');
   view.querySelector('.ed-discover').hidden = Boolean(query);
   view.querySelector('.ed-results').hidden = !query;
   let count = 0;
@@ -160,12 +166,12 @@ function exploreScreen(id, style, ui) {
     ...afcServices.map((item, index) =>
       action(53, item.title, item.summary, item.icon, `data-ed-service="${index}"`)),
     action(18, 'Online trading', 'AFC Trader and BeirutTrader', 'monitor'),
-    action(33, 'Car financing', 'Check eligibility and apply.', 'car')
+    action(33, 'Car financing', 'Estimate your monthly payment.', 'car')
   );
   const storyLink = action(20, 'Advisory Desk', 'Commentary from AFC specialists', 'newspaper');
   const advisorLink = action(52, 'Talk to an advisor', 'Contact the Advisory Desk', 'headphones');
   const ask = action(39, 'Ask AFC', 'Ask a question by text or voice', 'message-circle');
-  const support = action(30, 'Support', 'Account access, statements and FAQs', 'circle-help');
+  const support = action(30, 'Support', 'Sign-in help, valuations and FAQs', 'circle-help');
   const contact = action(32, 'Contact AFC', 'Call, email or find the office', 'phone');
   const classic = style === 'classic';
   const horizon = style === 'horizon';
@@ -190,37 +196,40 @@ function exploreScreen(id, style, ui) {
   const cityPhoto = 'harbor.jpg';
   const trading = action(18, 'Online trading', 'Compare AFC trading platforms', 'monitor');
   const services = action(17, 'Our services', 'Trading, advisory and financing', 'briefcase-business');
-  const about = action(23, 'About AFC', 'People, heritage and governance', 'landmark');
+  const calculator = action(33, 'Car financing', 'Estimate your monthly payment.', 'calculator');
   const searchBody = () => {
     if (prism) return `
       ${links([[19, 'Insights', 'newspaper'], [30, 'Support', 'headphones'], [39, 'Ask AFC', 'message-circle']])}
-      ${tiles([[16, 'Services', officePhoto], [23, 'About AFC', cityPhoto]])}
+      ${tiles([[16, 'Services', officePhoto], [33, 'Car financing', 'coupe.png']])}
       ${section('From the Advisory Desk')}${story(0)}
       ${group(contact)}`;
     if (horizon) return `
       ${feature('horizon.png', 'AFC research', 'Market insights', 19)}
       ${pair([[30, 'Support', 'headphones'], [39, 'Ask AFC', 'message-circle']])}
-      ${group(action(16, 'Services', 'Investing, trading and car financing', 'briefcase-business'), about, contact)}`;
+      ${group(services, calculator, contact)}`;
     return `${pair([[19, 'Insights', 'newspaper'], [30, 'Support', 'headphones']])}
       ${section('From the Advisory Desk')}${featuredStory()}
-      ${group(action(16, 'Services', 'Investing, trading and car financing', 'briefcase-business'), about, ask, contact)}`;
+      ${group(services, calculator, ask)}`;
   };
   const directory = () => {
     const links = [
       [19, 'Insights', 'Research and articles', 'newspaper'],
       [21, 'Economic sectors', 'Equities, energy and agriculture', 'chart-pie'],
-      [49, 'Statements', 'Portfolio PDF and download', 'file-text'],
+      [49, 'Latest valuation', 'View or download your statement PDF', 'file-text'],
+      [48, 'Performance', 'Portfolio returns by year or since inception', 'chart-line'],
       [17, 'Our services', 'Investing and financing', 'briefcase-business'],
       ...afcServices.map((service, index) => [53, service.title, service.summary, service.icon, `data-ed-service="${index}"`]),
       [18, 'Online trading', 'AFC Trader and BeirutTrader', 'monitor'],
-      [33, 'Car financing', 'Car loan and application', 'car'],
-      [52, 'Advisory Desk', 'Call an advisor', 'headphones'],
+      [33, 'Car financing', 'Loan calculator and application', 'calculator'],
+      [20, 'Advisory Desk', 'Commentary from AFC specialists', 'newspaper'],
+      [52, 'Your advisor', 'Discuss your portfolio', 'headphones'],
       [23, 'About AFC', 'Who we are and why AFC', 'landmark'],
       [25, 'Our history', 'AFC in Beirut since 1974', 'history'],
       [27, 'Senior management', 'Meet the leadership team', 'users'],
       [28, 'Corporate governance', 'Oversight and policies', 'shield-check'],
       [29, 'Careers', 'Jobs and applications', 'briefcase-business'],
-      [31, 'FAQs', 'Help with sign-in and account access', 'circle-help'],
+      [2, 'Sign-in help', 'Username, password and email code', 'key-round'],
+      [31, 'FAQs', 'Common questions about AFC services', 'circle-help'],
       [32, 'Contact AFC', 'Office, phone and email', 'phone'],
       [39, 'Ask AFC', 'Text and voice questions', 'message-circle'],
       ...afcStories.map((article, index) => [51, article.title, article.topic, 'newspaper', `data-ed-article="${index}"`])
@@ -228,7 +237,7 @@ function exploreScreen(id, style, ui) {
     return `<label class="ed-search">${icon('search', 19)}<input type="search" aria-label="Search AFC"
       placeholder="Search services, insights and help"></label>
       <div class="ed-results" hidden>${links.map(item => `<div class="ed-result">${action(...item)}</div>`).join('')}
-        <p class="ed-empty" role="status" hidden>No matches. Try “trading” or “statements”.</p>
+        <p class="ed-empty" role="status" hidden>No matches. Try “trading” or “valuation”.</p>
       </div>
       <div class="ed-discover">${searchBody()}</div>`;
   };
@@ -272,12 +281,13 @@ function exploreScreen(id, style, ui) {
     <p>New Starco Building, 4th floor<br>Mena El Hosn, Beirut, Lebanon</p>
     ${openLink('https://www.google.com/maps/search/?api=1&query=Arab+Finance+Corporation+New+Starco+Beirut', 'Open in Google Maps')}`;
   const callBack = openLink('/contact/', 'Request a callback on AFC’s website');
-  const deskContact = desk('Direct contact', '+961 1 379 159', 'advisory@afc.com.lb');
-  const desks = desk('Trading Desk', '+961 1 379 159', 'info@afc.com.lb') +
+  const deskPhone = '+961 1 379 159';
+  const desks = desk('Trading Desk', deskPhone, 'info@afc.com.lb') +
     desk('Online trading', '+961 1 995 992', 'info@afc.trade');
   const articlesLink = openLink('/resources/category/blog/', 'All articles on the AFC website');
-  const questions = `<div class="ed-questions">${afcHelp.map(([title, body, route, label], index) =>
-    `<details ${index === 0 ? 'open' : ''}><summary>${title} ${icon('chevron-down', 18)}</summary>
+  const help = guest ? afcHelp : [afcHelp[2], afcHelp[1], ...afcHelp.slice(3)];
+  const questions = `<div class="ed-questions">${help.map(([title, body, route, label], index) =>
+    `<details name="questions-${style}-${ui.dark ? 'dark' : 'light'}" ${index === 0 ? 'open' : ''}><summary>${title} ${icon('chevron-down', 18)}</summary>
       <p>${body}</p><button data-go="${route}">${label} ${icon('arrow-right', 16)}</button></details>`
   ).join('')}</div>`;
   const render = () => {
@@ -285,16 +295,17 @@ function exploreScreen(id, style, ui) {
       case 15:
         return directory();
       case 16: {
-        const car = feature('coupe.png', 'New and used cars', 'Plan your car purchase', 33);
-        if (horizon) return `${feature(officePhoto, 'Investing with AFC', 'Our services', 17)}
+        const search = `<button class="ed-search ed-search-launch" data-go="15">${icon('search', 19)}Search services, insights and help</button>`;
+        const car = feature('coupe.png', 'Car financing', 'Estimate your monthly payment', 33);
+        if (horizon) return `${car}${search}
           ${pair([[18, 'Trading', 'chart-candlestick'], [52, 'Advisor', 'phone']])}
-          ${section('Car financing')}${car}${group(support)}`;
-        if (prism) return `${tiles([[17, 'Our services', officePhoto], [18, 'Trading', 'breadth.png']])}
-          ${group(advisorLink)}${section('Car financing')}${car}${group(support)}`;
-        return `${group(services, trading, advisorLink)}${section('Car financing')}${car}${group(support)}`;
+          ${group(services, support)}`;
+        if (prism) return `${search}${tiles([[17, 'Our services', officePhoto], [18, 'Trading', 'breadth.png']])}
+          ${car}${group(advisorLink, support)}`;
+        return `${search}${group(services, trading, advisorLink)}${car}${group(support)}`;
       }
       case 17:
-        if (prism) return `${serviceTiles()}${group(action(33, 'Car financing', 'Check eligibility and apply.', 'car'), contact)}`;
+        if (prism) return `${serviceTiles()}${group(calculator, contact)}`;
         if (horizon) return `${feature('earnings.jpg', 'Arab Finance Corporation', 'Investing with AFC')}
           ${serviceList()}${group(contact)}`;
         return `${feature('why-afc.jpg', 'Arab Finance Corporation', 'Investing with AFC')}${serviceList()}${group(contact)}`;
@@ -312,7 +323,7 @@ function exploreScreen(id, style, ui) {
       case 19:
         if (prism) return `${themeLinks()}${section('Latest research')}${featuredStory()}${storyCards([1, 2])}${group(ask)}`;
         if (horizon) return `${featuredStory()}${themeLinks()}${section('More from AFC')}${story(1)}${group(ask)}`;
-        return `${featuredStory()}${section('Explore research')}${research}${section('More from AFC')}${story(1)}${group(ask)}`;
+        return `${featuredStory()}${section('Explore research')}${research}${section('More from AFC')}${story(1)}`;
       case 20:
         if (prism) return `${feature(advisorPhoto, 'Investment team', 'Talk to an advisor', 52)}
           ${section('Market commentary')}${story(0)}${story(1)}${story(2)}`;
@@ -408,22 +419,21 @@ function exploreScreen(id, style, ui) {
         return `${feature('careers.jpg', 'Careers at AFC', title)}${lead(invitation)}${instructions}${site}`;
       }
       case 30: {
-        const accounts = action(31, 'Account access', 'Sign-in help and email codes', 'key-round');
-        const statements = action(49, 'Statements', 'Find and download a valuation', 'file-text');
-        const faq = action(31, 'Frequently asked questions', 'Browse common questions', 'circle-help');
-        if (prism) return `${links([[32, 'Contact', 'phone'], [31, 'Sign-in help', 'key-round'], [49, 'Statements', 'files']])}
-          ${section('Speak to the team')}${feature(advisorPhoto, 'Advisory Desk', 'Talk to an advisor', 52)}
+        const accounts = action(2, 'Sign-in help', 'Username, password and email code', 'key-round');
+        const statement = action(49, 'Latest valuation', 'View or download your PDF', 'file-text');
+        const faq = action(31, 'Frequently asked questions', '', 'circle-help');
+        if (prism) return `${links([[32, 'Contact', 'phone'], [2, 'Sign-in help', 'key-round'], [49, 'Valuation', 'file-text']])}
+          ${feature(advisorPhoto, 'Advisory Desk', 'Talk to an advisor', 52)}
           ${group(faq, ask)}`;
         if (horizon) return `${feature(advisorPhoto, 'Contact AFC', 'How can we help?', 32)}
-          ${pair([[31, 'Sign-in', 'key-round'], [49, 'Statements', 'files']])}
+          ${pair([[2, 'Sign-in help', 'key-round'], [49, 'Valuation', 'file-text']])}
           ${group(advisorLink, faq, ask)}`;
-        return `${group(contact, accounts, statements)}${section('More ways to get help')}
+        return `${group(contact, accounts, statement)}
           ${feature(advisorPhoto, 'Advisory Desk', 'Talk to an advisor', 52)}${group(faq, ask)}`;
       }
       case 31:
-        if (horizon) return `${feature('why-afc.jpg', 'Text or voice', 'Ask AFC', 39)}${questions}${group(contact)}`;
-        if (prism) return `${links([[2, 'Sign-in', 'key-round'], [49, 'Statements', 'files'], [39, 'Ask AFC', 'message-circle']])}
-          ${questions}${group(contact)}`;
+        if (horizon) return `${feature('why-afc.jpg', 'Text or voice', 'Ask AFC', 39)}${questions}`;
+        if (prism) return `${questions}${group(ask, contact)}`;
         return `${questions}${cta(39, 'Ask AFC')}${group(contact)}`;
       case 32:
         if (prism) return `${feature(cityPhoto, 'Head office', 'Beirut, Lebanon')}${desks}${group(advisorLink)}${office}${callBack}`;
@@ -441,13 +451,13 @@ function exploreScreen(id, style, ui) {
           ${source}</article>${section('Related reading')}${story(selectedStory === 0 ? 2 : 0)}`;
       }
       case 52: {
-        const follow = group(action(20, 'Market commentary', 'Read insights from AFC', 'newspaper'), contact);
-        const intro = 'Ask for a portfolio review or discuss a particular holding with the team.';
-        if (prism) return `${lead('AFC Advisory Desk')}${deskContact}${callBack}
-          ${section('Research')}${featuredStory()}${follow}`;
+        const intro = 'Arrange a portfolio review or ask about an investment.';
+        const phone = `<button class="ui-action ed-phone" data-demo="${deskPhone}">${icon('phone', 19)}Call ${deskPhone}</button>`;
+        const email = `<button class="ed-email" data-demo="advisory@afc.com.lb">${icon('mail', 19)}advisory@afc.com.lb</button>`;
+        const contactOptions = `<div class="ed-contact-options">${phone}${email}${callBack}</div>`;
         const photo = feature(advisorPhoto, 'Advisory Desk', 'Talk to an advisor');
-        if (horizon) return `${photo}${deskContact}${callBack}<p>${intro}</p>${follow}`;
-        return `${photo}${lead(intro)}${deskContact}${callBack}${follow}`;
+        if (classic) return `${photo}${lead(intro)}${contactOptions}${group(contact)}`;
+        return `${photo}${contactOptions}<p>${intro}</p>${group(contact)}`;
       }
       case 53: {
         const banner = feature(['breadth.png', advisorPhoto, officePhoto][selectedService], 'AFC services', service.title);

@@ -1,0 +1,113 @@
+/* The three dashboards share typography, figures and tap targets. */
+.device.is-home .screen-main{padding:4px 20px 18px}
+.ch-top,.ch-account,.ch-selector,.ch-returns,.ch-yield,.ch-cash,.ch-ranges,.ch-dates,.ch-alert,.ch-advisor,.ch-actions,.ch-actions button,.ch-total>span,.ch-detail{display:flex;align-items:center}
+.ch-top{gap:8px;height:46px;margin-bottom:14px}
+.ch-top img{height:36px;object-fit:contain}
+.ch-top .bell{margin-left:auto}
+.ch-avatar,.ch-eye,.ch-advisor i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%}
+.ch-avatar{background:var(--soft);font:700 14px var(--heading);color:var(--ink);border:1px solid var(--line)}
+.classic .ch-top{margin-bottom:8px}
+.ch-home h2{font-size:22px;margin:0 0 11px;letter-spacing:-.65px}
+.ch-account{justify-content:space-between}
+.ch-selector{gap:8px;border-radius:22px;background:#ffffff18;border:1px solid #ffffff30;font-size:15px;padding:6px 12px;min-height:34px}
+.ch-eye{margin-right:-6px}
+.ch-total{display:block;width:100%;text-align:left;margin-top:8px}
+.ch-total>span{justify-content:space-between;color:#f0d8ae;font-size:16px}
+.ch-total small{font-size:14px;color:inherit}
+.ch-total b{display:block;font-size:35px;letter-spacing:-1.5px;line-height:1.24;margin:2px 0 6px}
+.ch-cash{font-size:16px;gap:10px;color:inherit}
+.ch-cash b{font-size:15px;letter-spacing:-.25px}
+.ch-returns,.ch-detail{width:100%;font-size:17px;gap:6px;min-height:29px}
+.ch-yield{font-size:18px;gap:6px;letter-spacing:-.25px;color:var(--positive)}
+.ch-yield.ch-loss{color:var(--negative)}
+.ch-returns .ch-yield{margin-left:auto}
+.ch-chart{display:block;width:100%}
+.ch-chart .pv-trend,.ch-hidden{width:100%;height:78px;margin:5px 0 3px}
+.ch-hidden{display:flex;gap:9px;align-items:center;justify-content:center;border-radius:10px;background:#ffffff0a}
+.ch-dates{justify-content:space-between;font-size:14px;color:var(--sub);line-height:1.28}
+.ch-ranges{justify-content:space-between;gap:3px}
+.ch-ranges button{min-height:35px;border-radius:8px;font-size:15px;flex:1 1 auto}
+.ch-ranges button[aria-pressed=true]{background:var(--action);color:var(--actiontext)}
+.ch-alert{width:100%;padding:10px 14px;gap:12px;border:1px solid var(--danger-line);text-align:left;border-radius:var(--radius);background:var(--danger-bg);color:var(--negative);margin-top:14px}
+.ch-alert span,.ch-advisor span:nth-child(2){flex:1}
+.ch-alert b,.ch-advisor b{display:block;font-size:15px;line-height:1.38;letter-spacing:-.2px}
+.ch-alert small,.ch-advisor small{display:block;font-size:15px;margin-top:2px;color:var(--sub)}
+.ch-advisor{background:var(--panel);border:1px solid var(--line);padding:13px;gap:14px;border-radius:var(--radius);width:100%;text-align:left;margin-top:14px}
+.ch-advisor i{background:var(--soft);color:var(--accent);flex:none}
+.ch-portrait{background:url('assets/about/advisor.jpg') center/cover;width:66px;height:54px;border-radius:10px}
+.ch-actions{display:grid;grid-template-columns:.92fr 1.08fr;gap:10px;margin-top:10px}
+.ch-actions button{justify-content:center;gap:10px;font-size:16px;border:1px solid var(--line);border-radius:13px;background:var(--panel);min-height:48px}
+.ch-actions svg{color:var(--accent)}
+/* Classic pairs a navy ledger with a gold return curve. */
+.ch-card{background:linear-gradient(0deg,#102040 12%,#122448f9 48%,#12214200 90%),linear-gradient(96deg,#192e54 2%,#162849de 55%,#0a214877),url(assets/about/towers.jpg) center 26%/cover;
+  color:#fff;padding:13px 18px 16px;border-radius:20px;box-shadow:0 9px 22px -14px #152244a6,inset 0 0 0 1px #ffffff1a}
+.classic .ch-alert{padding-block:9px;margin-top:11px}
+.ch-card .ch-cash span{color:#ced9ee}
+.ch-card .ch-report{border-top:1px solid #ffffff28;margin-top:11px;padding-top:9px}
+.ch-card .ch-yield{color:#a9ead2}
+.ch-card .ch-yield.ch-loss{color:#ffb2ae}
+.ch-card .ch-returns>svg{color:#e7c795}
+.ch-card .ch-dates{color:#c2cfe2}
+.ch-card .ch-ranges{margin-top:9px;color:#e0e6f2;background:#ffffff0d;border-radius:10px;padding:3px}
+.ch-card .ch-ranges button[aria-pressed=true]{background:#f0d7ad;color:#17264a}
+.classic .ch-advisor{
+  background:linear-gradient(90deg,#091c3bed 12%,#112043b0 62%,#101b3633),url(assets/about/advisor.jpg) center 54%/cover;
+  color:white;padding:12px 18px;min-height:73px;border:0;margin-top:10px
+}
+.classic .ch-portrait{display:none}
+.classic .ch-advisor small{color:#f0d7ad;margin-bottom:3px}
+.classic .ch-advisor b{font-size:17px}
+.classic .ch-advisor i{color:white;background:#18275188;border:1px solid #ffffff71}
+/* Horizon uses a full-bleed waterfront and an overlapping performance card. */
+.horizon.is-home .status{background:#0c1b39;color:white}
+.device.horizon.is-home .screen-main{padding-top:0}
+.ch-cover{color:#fff;margin:0 -20px;min-height:316px;padding:6px 22px 65px;
+  background:linear-gradient(#0c1b39,#14264a89 32%,#0d1d381c 67%,#0d1c36bf),linear-gradient(104deg,#071731c9 15%,#0a163366 73%,transparent),url(assets/about/horizon.png) 55% 62%/cover}
+.ch-cover .ch-top{margin-bottom:15px}
+.ch-cover .ch-avatar{background:#ffffff17;color:white;border-color:#ffffff4a}
+.ch-cover .bell:after{border-color:#102444}
+.ch-cover .ch-total{margin-top:17px}
+.ch-cover .ch-total>span{color:white;text-shadow:0 1px 6px #07172d}
+.ch-cover .ch-total b{font-size:38px;text-shadow:0 1px 12px #06173988}
+.ch-cover .ch-cash{text-shadow:0 1px 5px #030b1e}
+.horizon .ch-report{position:relative;margin-top:-44px;background:var(--panel);border-radius:25px;box-shadow:0 10px 28px -11px #0c1b3926;padding:18px 18px 15px;border:1px solid var(--line)}
+.horizon .ch-returns>span{font:700 17px var(--heading);letter-spacing:-.55px}
+.horizon .ch-returns>svg{color:var(--accent)}
+.horizon .ch-chart .pv-trend,.horizon .ch-hidden{height:93px;margin:9px 0 4px;color:var(--accent)}
+.horizon .ch-ranges{margin-top:13px;border-top:1px solid var(--line);padding-top:12px}
+.horizon .ch-ranges button{border-radius:24px;font-size:15.5px}
+.horizon .ch-portrait{border-radius:15px;width:80px;height:64px}
+.horizon .ch-advisor{padding:5px 0;background:transparent;border:0}
+.horizon .ch-advisor b{font-size:16px}
+/* Prism separates account values from the return chart. */
+.prism .ch-avatar{color:var(--actiontext);background:var(--action);width:44px;height:44px}
+.prism .ch-top>div{color:var(--sub);font-size:15px}
+.prism .ch-top b{display:block;color:var(--ink);font-size:18px}
+.ch-topline{margin:0 -20px 12px;padding:9px 20px 16px;
+  background:linear-gradient(100deg,#deebff 10%,#deebffee 52%,#deebff4d),url(assets/about/towers.jpg) center/cover}
+.dark .ch-topline{background:linear-gradient(98deg,#162b4b 10%,#172e4bee 52%,#13264977),url(assets/about/towers.jpg) center/cover}
+.ch-topline .ch-selector{font-size:17px;padding:0;border:0;background:transparent}
+.ch-topline .ch-eye{width:37px;height:37px;margin:0;background:var(--panel);border-radius:11px}
+.ch-topline .ch-total{margin:6px 0 0}
+.ch-topline .ch-total>span{color:var(--ink)}
+.ch-topline .ch-total b{font-size:37px;margin:2px 0 0}
+.ch-topline .ch-total small{background:var(--panel);padding:3px 7px 2px;border-radius:6px}
+.ch-stats{display:grid;grid-template-columns:.92fr 1.08fr;gap:10px}
+.ch-stats button{background:var(--panel);border:1px solid var(--line);border-radius:14px;display:block;text-align:left;padding:12px 0 12px 12px}
+.ch-stats button span{display:block;font-size:14px;color:var(--sub)}
+.ch-stats button b{font-size:19px;line-height:25px;letter-spacing:-.5px;margin-top:4px}
+.ch-stats button:last-child{background:#e3f3ee;border-color:#cfe8e2}
+.dark .ch-stats button:last-child{background:#163533;border-color:#1b4544}
+.prism .ch-report{padding:13px 14px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-top:12px}
+.ch-detail{justify-content:space-between}
+.prism .ch-ranges{margin:8px 0 5px;color:var(--sub);background:var(--bg);padding:3px;border-radius:10px}
+.prism .ch-ranges button{min-height:31px}
+.prism .ch-chart .pv-trend,.prism .ch-hidden{height:97px;color:#2458a8}
+.prism.dark .ch-chart .pv-trend,.prism.dark .ch-hidden{color:#85bcff}
+.prism .ch-alert{margin-top:12px;border-radius:0 12px 12px 0;border:0;border-left:3px solid currentColor}
+.prism .ch-advisor{margin-top:12px;padding:10px 12px}
+.prism .ch-advisor i{border-radius:11px;color:var(--actiontext);background:var(--action)}
+.prism .ch-portrait{height:49px;width:58px}
+.ch-chart .pv-trend circle{transform-box:fill-box;transform-origin:50% 50%}
+.classic .ch-chart .pv-trend circle{transform:scaleY(.86)}
+.horizon .ch-chart .pv-trend circle,.prism .ch-chart .pv-trend circle{transform:scaleY(.72)}

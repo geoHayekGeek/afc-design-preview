@@ -1,17 +1,18 @@
 const $ = s => document.querySelector(s);
 const album=$('#album'), viewer=$('#viewer'), picker=$('#picker');
 const names=Object.keys(styles), modes=['light','dark'];
+const highlights=[1,4,5,48,9,10,49,33,37,46];
 const sections={
-  'Highlights':[1,4,5,23,33,39],
-  ...Object.fromEntries(Object.entries(groups).map(([name,ids])=>[name,ids.filter(id=>![1,4,5,23,33,39].includes(id))]))
+  'Highlights':highlights,
+  ...Object.fromEntries(Object.entries(groups).map(([name,ids])=>[name,ids.filter(id=>!highlights.includes(id))]))
 };
 const sequence=Object.values(sections).flat();
 const root=document.documentElement;
 const preference=matchMedia('(prefers-color-scheme: dark)');
-const src=(id,style,mode)=>imagePath(id,style,mode)+'?v=3';
-const thumb=(id,style,mode)=>imagePath(id,style,mode).replace('screens/','previews/').replace('.png','.webp');
+const src=(id,style,mode)=>imagePath(id,style,mode)+'?v=4';
+const thumb=(id,style,mode)=>imagePath(id,style,mode).replace('screens/','previews/').replace('.png','.webp?v=4');
 const cap=s=>s[0].toUpperCase()+s.slice(1);
-const filename=(id,style,mode)=>'AFC-'+styles[style]+'-'+cap(mode)+'-'+artwork[id];
+const filename=(id,style,mode)=>'AFC-'+styles[style]+'-'+cap(mode)+'-'+String(id).padStart(2,'0')+'-'+label(id).toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png';
 const description=(id,style,mode)=>label(id)+' · '+styles[style]+' · '+cap(mode);
 let design,appearance,current=1,picture,toastTimer;
 function symbol(name,size=19){
@@ -38,11 +39,19 @@ function imageFrame(id,style,mode){
     </button>${appearance==='both'?download(id,style,mode,true):''}
   </div>`;
 }
+function tryDesign(id){
+  const title=({48:'Try chart',9:'Try filters',33:'Try calculator'})[id];
+  if(!title)return '';
+  const query=new URLSearchParams();
+  if(design!=='all')query.set('design',design);
+  if(appearance==='dark')query.set('mode','dark');
+  return `<a class="demo" href="templates.html?v=4#${id}${query.size?'?'+query:''}" aria-label="${title} in the design preview">${symbol('MousePointerClick',16)}${title}</a>`;
+}
 function figure(id,style){
   const all=design==='all', both=appearance==='both';
   return `<figure ${all?'':`data-id="${id}"`}>
     <figcaption><span class="name">${all?styles[style]:label(id)}</span>
-    ${both?'':download(id,style,appearance)}</figcaption>
+    ${all?'':tryDesign(id)}${both?'':download(id,style,appearance)}</figcaption>
     ${both?`<div class="pair">${modes.map(mode=>imageFrame(id,style,mode)).join('')}</div>`:imageFrame(id,style,appearance)}
   </figure>`;
 }
@@ -56,7 +65,7 @@ function draw(){
   album.innerHTML=design==='all' ? sequence.map(id=>`<article class="wall" data-id="${id}">
     <div class="legend">
       <h2>${label(id)}</h2>
-      <div class="meta"><span class="category">${groupOf(id)}</span>
+      <div class="meta">${tryDesign(id)||`<span class="category">${groupOf(id)}</span>`}
       <button class="tool" data-share="${id}" title="Copy screen link" aria-label="Copy link to ${label(id)}">${symbol('Link2',18)}</button></div>
     </div>
     <div class="triptych">${names.map(style=>figure(id,style)).join('')}</div>
@@ -136,6 +145,10 @@ document.addEventListener('click',event=>{
   if(target===picker&&event.target===picker){
     const box=picker.getBoundingClientRect();
     if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)picker.close();
+  }
+  if(target.classList.contains('demo')){
+    const screen=Number(target.closest('[data-id]').dataset.id);
+    history.replaceState(null,'',link(screen));
   }
   if(data.style){
     const next=design==='all' && data.style!=='all' && appearance==='light'?'both':appearance;

@@ -2,7 +2,7 @@ const $ = selector => document.querySelector(selector);
 const picker = $('#picker');
 const stage = $('#stage');
 const narrow = matchMedia('(max-width:820px)');
-let current = 4;
+let current = 1;
 let appearance = 'light';
 let focusStyle = 'all';
 let mobileStyle = 'classic';
@@ -33,30 +33,27 @@ function statusBar(){
   return `<div class="status" aria-hidden="true"><span>9:41</span><i class="island"></i><div><span class="bars"><i></i><i></i><i></i><i></i></span>${icon('wifi',17)}<i class="battery"></i></div></div>`;
 }
 function navigation(style,id){
-  const home=[4,'Home','house'], portfolio=[5,'Portfolio','chart-no-axes-combined'];
-  const profile=[46,'Profile','user-round'], explore=[15,'Explore','compass'];
-  const tabs={
-    classic:[home,portfolio,[19,'Insights','newspaper'],[16,'Services','layout-grid'],profile],
-    horizon:[home,portfolio,[49,'Statements','files'],explore,profile],
-    prism:[home,portfolio,[52,'Advisor','messages-square'],explore,profile]
-  };
-  let active=15;
-  if ([4,7].includes(id)) active=4;
-  else if ([5,6,8,9,10,11,12,13,14,48,49,58,59,60].includes(id)) active=style==='horizon' && [13,49].includes(id)?49:5;
-  else if ([43,44,45,46,47,55,57].includes(id)) active=46;
-  else if(style==='prism' && id===52) active=52;
-  else if(style==='classic') active=[19,20,21,22,51].includes(id)?19:[23,24,25,26,27,28,29,30,31,32,52].includes(id)?46:16;
-  const visitors=[[1,'Home','house'],[2,'Portfolio','chart-no-axes-combined'],[19,'Insights','newspaper'],[16,'Services','layout-grid'],[57,'Profile','user-round']];
-  if(guest) active=[19,20,21,22,51].includes(id)?19:[23,24,25,26,27,28,29,30,31,32].includes(id)?57:16;
-  const links=(guest?visitors:tabs[style]).map(([target,title,name])=>
-    `<button data-go="${target}" aria-current="${target===active}">${icon(name,22)}${title}</button>`);
+  const tabs=[
+    [guest?1:4,'Home','house'],
+    [guest?1:5,'Portfolio','chart-no-axes-combined'],
+    [19,'Insights','newspaper'],
+    [16,'Services','layout-grid'],
+    [guest?57:46,'Profile','user-round']
+  ];
+  const active=[4,7].includes(id)?0
+    :[5,6,8,9,10,11,12,13,14,48,49,58,59,60].includes(id)?1
+    :[19,20,21,22,51].includes(id)?2
+    :[23,24,25,26,27,28,29,30,31,32,43,44,45,46,47,52,55,57].includes(id)?4:3;
+  const links=tabs.map(([target,title,name],index)=>
+    `<button data-go="${target}" aria-current="${index===active}">${icon(name,22)}${title}</button>`);
   return `<nav class="dock" aria-label="App screens">${links.join('')}</nav>`;
 }
 function deviceScreen(style,mode){
   const deviceUI={...ui,dark:mode==='dark',theme:themeChoice==='system'?'system':mode};
   const id=current;
   let content;
-  if ([4,5,6,7,8,9,10,11,12,13,14,48,49,58,59,60].includes(id)) content=portfolioScreen(id,style,deviceUI);
+  if (id===4 || id===7) content=clientHome(style,deviceUI);
+  else if ([5,6,8,9,10,11,12,13,14,48,49,58,59,60].includes(id)) content=portfolioScreen(id,style,deviceUI);
   else if ((id>=15 && id<=32) || [51,52,53].includes(id)) content=exploreScreen(id,style,deviceUI);
   else content=flowScreen(id,style,deviceUI);
   const access=[1,2,3,50,56].includes(id);
@@ -65,10 +62,10 @@ function deviceScreen(style,mode){
   const bar=home || access ? '' : `<div class="app-heading">
     <button data-back aria-label="Back">${icon('arrow-left',23)}</button>
     <h2 class="${title.length>18?'long-title':''}">${title}</h2>
-    ${guest?`<button data-go="2" aria-label="Sign in">${icon('log-in',21)}</button>`:id===43?`<button data-go="45" aria-label="Preferences">${icon('sliders-horizontal')}</button>`:
+    ${guest?`<button data-go="1" aria-label="Sign in">${icon('log-in',21)}</button>`:id===43?`<button data-go="45" aria-label="Preferences">${icon('sliders-horizontal')}</button>`:
       `<button class="bell" data-go="43" aria-label="Notifications">${icon('bell',21)}</button>`}
   </div>`;
-  const dock=!access && ![6,10,13,34,35,36,37,38,39,40,41,42,54,55,57].includes(id);
+  const dock=!access && ![6,10,13,34,35,36,37,38,39,40,41,42,54,55].includes(id);
   return `<div class="device ${style} ${deviceUI.dark?'dark':''} ${home?'is-home':''}" data-screen="${id}">
     ${statusBar()}${bar}
     <div class="screen-main" tabindex="0" aria-label="${styles[style]} · ${label(id)}">${content}</div>
@@ -92,6 +89,10 @@ function render(positions={}){
   $('#open-picker').innerHTML=`${icon('layout-grid',17)}<span>${label(current)}</span>${icon('chevron-down',16)}`;
   $('.designs').innerHTML=Object.entries({all:'Compare',...styles}).map(([key,title])=>
     `<button data-style="${key}" aria-pressed="${key===selected}">${key==='all'?icon('columns-3',16):''}${title}</button>`).join('');
+  const backLink=new URLSearchParams();
+  if(selected!=='all')backLink.set('design',selected);
+  if(displayMode!=='light')backLink.set('mode',displayMode);
+  $('#gallery-return').href='./?v=4#'+current+(backLink.size?'?'+backLink:'');
   const devices=paired
     ? [[selected,'Light','light'],[selected,'Dark','dark']]
     : Object.entries(styles).filter(([style])=>selected==='all'||style===selected)
@@ -112,7 +113,7 @@ function urlForView(){
   if(portfolioState.account) query.set('account',portfolioState.account);
   if(portfolioState.hidden) query.set('privacy','hide');
   if(current===11) query.set('item',portfolioState.holding);
-  if(current===13) query.set('item',portfolioState.statementDate);
+  if([4,5,48].includes(current) && portfolioState.range) query.set('period',portfolioState.range);
   const style=narrow.matches?mobileStyle:focusStyle;
   if(style!=='all') query.set('design',style);
   return `#${current}${query.size?'?'+query:''}`;
@@ -121,7 +122,7 @@ function fromHash(){
   const [slug,params]=location.hash.slice(1).split('?');
   const query=new URLSearchParams(params);
   const style=query.get('design');
-  current=order.includes(Number(slug))?Number(slug):Object.hasOwn(paths,slug)?paths[slug]:4;
+  current=order.includes(Number(slug))?Number(slug):Object.hasOwn(paths,slug)?paths[slug]:1;
   themeChoice=['dark','system','both'].includes(query.get('mode'))?query.get('mode'):'light';
   appearance=effectiveTheme(themeChoice);
   focusStyle=Object.hasOwn(styles,style)?style:'all';
@@ -137,7 +138,9 @@ function fromHash(){
     if(current===53 && item<afcServices.length) selectedService=item;
     const a=accounts[portfolioState.account];
     if(current===11 && item<a.items.length) portfolioState.holding=item;
-    if(current===13 && item<chartPoints(a).length) portfolioState.statementDate=item;
+  }
+  if([4,5,48].includes(current) && [1,2].includes(Number(query.get('period')))){
+    portfolioState.range=Number(query.get('period'));
   }
   render();
 }
@@ -151,12 +154,13 @@ function updateView(positions={}){
 }
 function go(id,fromPicker=false){
   if(!order.includes(id)) return;
+  const wasGuest=guest;
   if(fromPicker) guest=false;
   if([1,2,3,56,57].includes(id)) guest=true;
   if([4,50].includes(id)) guest=false;
-  if(guest && [5,6,7,8,9,10,11,12,13,14,43,44,45,46,47,48,49,58,59].includes(id)) id=2;
-  if(id!==current) trail.push({id:current,positions:rememberPositions(),story:selectedStory,service:selectedService,guest});
-  if(id===1 || id===4 && [3,50].includes(current)) trail=[];
+  if(guest && [5,6,7,8,9,10,11,12,13,14,43,44,45,46,47,48,49,58,59,60].includes(id)) id=1;
+  if(id!==current) trail.push({id:current,positions:rememberPositions(),story:selectedStory,service:selectedService,guest:wasGuest});
+  if(id===1 || id===4 && [1,3,50].includes(current)) trail=[];
   if(trail.length>80) trail.shift();
   if(id===7) portfolioState.hidden=true;
   if(id===4 && [1,3,50,55,56].includes(current)) resetPortfolioPreview(4);
@@ -166,7 +170,7 @@ function go(id,fromPicker=false){
 }
 function goBack(){
   const previous=trail.pop();
-  current=previous?.id||4;
+  current=previous?.id||(guest?1:4);
   if(previous){
     selectedStory=previous.story;
     selectedService=previous.service;
@@ -238,12 +242,14 @@ document.addEventListener('click',event=>{
     if(focusStyle==='all' && appearance==='both') themeChoice=appearance='light';
     if(data.style!=='all') mobileStyle=data.style;
     updateView(positions);
-  }else if(data.mode || data.theme) setMode(data.mode || data.theme);
+  }else if(data.mode || data.theme){
+    if(data.mode==='both' && focusStyle==='all')focusStyle=mobileStyle;
+    setMode(data.mode || data.theme);
+  }
   else if(data.go){
     const fromPicker=picker.open;
     if(fromPicker){
       if(data.go==='4') portfolioState.hidden=false;
-      if(data.go==='13') portfolioState.statementDate=0;
       picker.close();
     }
     go(Number(data.go),fromPicker);

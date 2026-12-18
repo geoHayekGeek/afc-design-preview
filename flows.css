@@ -49,7 +49,7 @@
   margin: 2px auto;
 }
 .flow-page > .flow-link, .flow-access > .flow-link:last-child,
-.flow-complete .flow-link, .flow-signout .flow-link, .flow-intro .flow-link,
+.flow-complete .flow-link, .flow-signout .flow-link,
 .flow-unlock .flow-link, .flow-chat .flow-link { display: flex; width: 100%; }
 .flow-page .flow-label {
   text-transform: uppercase;
@@ -92,26 +92,63 @@
 .flow-authbar { margin: 4px -7px 0; }
 .flow-authbar button { width: 44px; color: var(--ink); }
 .flow-logo { width: 113px; height: auto; display: block; }
-.flow-welcome-img {
-  position: relative;
-  height: 402px;
-  margin-top: 4px;
-  overflow: hidden;
-  background: linear-gradient(transparent 60%, #101e3d99), url("assets/about/beirut-waterfront.jpg") center / cover;
-  border-radius: calc(var(--radius) + 5px);
+.flow-brandbar, .flow-discover, .flow-open, .flow-input, .flow-assist {
+  display: flex;
+  align-items: center;
 }
-.flow-welcome-img .flow-logo {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  padding: 12px 16px;
+.flow-brandbar { justify-content: space-between; margin-bottom: 17px; }
+.flow-brandbar .flow-link, .flow-assist .flow-link { margin: 0; }
+.flow-coast {
+  display: flex;
+  align-items: flex-end;
+  height: 212px;
+  background: linear-gradient(15deg, #0d1d41db, transparent 65%), url("assets/about/beirut-waterfront.jpg") center / cover;
+  border-radius: 19px;
+  padding: 21px;
+}
+.flow-coast .flow-title, .flow-seaside .flow-title { font-size: 31px; margin: 0; color: white; letter-spacing: -1px; }
+.flow-credentials { margin-top: 25px; }
+.flow-input {
+  color: var(--sub);
+  padding: 0 16px;
+  gap: 12px;
+  height: 59px;
   background: var(--panel);
+  border: 1px solid var(--line);
   border-radius: var(--flow-button);
-  width: 139px;
 }
-.flow-intro { padding: 28px 2px 0; }
-.flow-intro .flow-title { font-size: 32px; margin: 8px 0; letter-spacing: -1px; }
-.flow-intro p { font-size: 18px; margin-bottom: 24px; }
+.flow-input + .flow-input { margin-top: 13px; }
+.flow-input svg:first-child { color: var(--accent); }
+.flow-input span { flex: 1; font-size: 18px; }
+.flow-assist { justify-content: flex-end; margin: 1px 0 12px; }
+.flow-assist .flow-link { font: 16px var(--body); }
+.flow-open { gap: 10px; }
+.flow-open .ui-action { font-size: 16px; min-height: 54px; }
+.flow-touch {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 54px;
+  border-radius: var(--flow-button);
+  background: var(--soft);
+  color: var(--ink);
+}
+.flow-discover { margin-top: 39px; border-top: 1px solid var(--line); padding-top: 23px; gap: 10px; }
+.flow-discover button {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex: 1;
+  justify-content: center;
+  min-height: 50px;
+  color: var(--ink);
+  font-size: 17px;
+}
+.flow-discover svg:first-child { color: var(--accent); }
+.flow-discover svg:last-child { display: none; }
+.flow-discover button + button { border-left: 1px solid var(--line); }
+.classic .flow-brandbar .flow-link { font: 17px var(--body); }
 .flow-access { margin: 68px 3px 30px; }
 .flow-access .flow-field { margin: 28px 0 20px; }
 .flow-access .flow-title { margin-top: 23px; }
@@ -157,9 +194,56 @@
 .flow-complete .flow-note { margin: 12px 12px 26px; }
 
 /* Car Financing */
-.flow-road { height: 148px; overflow: hidden; border-radius: var(--radius); }
+.flow-road { position: relative; height: 148px; overflow: hidden; border-radius: var(--radius); }
 .flow-road img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.flow-screen-33 .flow-road + p { margin: 12px 0 14px; line-height: 1.35; }
+.flow-road span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 32px 18px 13px;
+  background: linear-gradient(transparent,#0c1a38ea);
+  color: white;
+  font: 700 20px var(--heading);
+  letter-spacing: -.4px;
+}
+.flow-screen-33 > .flow-note { margin: 9px 0 0; text-align: center; }
+.flow-screen-33 .flow-link { min-height: 38px; }
+.flow-term-label { color: var(--sub); font-size: 15px; margin: 1px 0 7px; }
+.flow-plan {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 17px;
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  background: var(--flow-note);
+  border-radius: var(--radius);
+}
+.flow-plan small { display: block; color: var(--sub); font-size: 15px; margin-bottom: 2px; }
+.flow-plan strong { font-size: 24px; letter-spacing: -.5px; }
+.flow-plan strong span { font: 16px var(--body); letter-spacing: 0; }
+.flow-plan .flow-link { margin: 0; }
+.flow-screen-35 .flow-panel { margin-bottom: 19px; }
+.flow-screen-35 .flow-note { margin-block: -3px 14px; }
+.flow-screen-35 .flow-pair { padding-block: 10px; }
+.flow-screen-35 .flow-pair:last-child { border-top: 1px solid var(--line); padding-bottom: 2px; }
+.flow-screen-35 .flow-pair:last-child b { font-size: 19px; }
+.flow-screen-36 .flow-estimate { margin-bottom: 16px; }
+.flow-screen-36 .flow-range { margin-bottom: 20px; }
+.flow-screen-36 .flow-note { margin-bottom: 22px; }
+.classic .flow-screen-33 .flow-road { height: 123px; border-radius: 18px 18px 0 0; }
+.classic .flow-screen-33 .flow-estimate {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 8px;
+  border-radius: 0 0 18px 18px;
+  background: #0c1a38;
+  padding-top: 4px;
+}
+.classic .flow-screen-33 .flow-estimate strong { grid-area: 1 / 2 / 3 / 3; align-self: center; font-size: 31px; }
+.classic .flow-screen-33 .flow-estimate .flow-label { letter-spacing: .9px; }
+.classic .flow-screen-33 .flow-estimate > span { text-wrap: balance; }
+
 .flow-screen-33 .flow-estimate { padding-block: 12px; }
 .flow-screen-33 .flow-range { margin-bottom: 5px; }
 .flow-screen-33 .flow-controls { padding-block: 10px; }
@@ -183,14 +267,46 @@
 .flow-range > span { font-size: 15px; }
 .flow-range span span { font: 700 14px/1.3 var(--heading); }
 .flow-range input {
+  --rail: var(--flow-primary);
+  --handle: var(--panel);
   display: block;
   width: 100%;
-  accent-color: var(--flow-primary);
+  appearance: none;
   padding: 0;
   margin: 4px 0 0;
   cursor: pointer;
   height: 28px;
+  background: transparent;
 }
+.flow-range input::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--rail) var(--slider), var(--line) var(--slider));
+}
+.flow-range input::-moz-range-track {
+  height: 5px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--rail) var(--slider), var(--line) var(--slider));
+}
+.flow-range input::-webkit-slider-thumb {
+  width: 21px;
+  height: 21px;
+  margin-top: -8px;
+  background: var(--handle);
+  border: 5px solid var(--rail);
+  border-radius: 50%;
+  appearance: none;
+  box-shadow: 0 2px 7px #12285433;
+}
+.flow-range input::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  background: var(--handle);
+  border: 5px solid var(--rail);
+  border-radius: 50%;
+  box-shadow: 0 2px 7px #12285433;
+}
+.horizon .flow-range input { --rail:var(--accent); }
 .flow-terms, .flow-appearance { display: grid; gap: 6px; grid-template-columns: repeat(3,1fr); }
 .flow-terms button, .flow-appearance button {
   flex-direction: column;
@@ -319,25 +435,40 @@
 
 /* Horizon puts the image first and uses a continuous navy surface for financial summaries. */
 .horizon .flow-page { --flow-button: 20px; }
-.horizon .flow-welcome-img, .horizon .flow-authbar {
+.horizon .flow-authbar, .horizon .flow-seaside {
   background: linear-gradient(#0e183299, transparent 62%), url("assets/about/harbor.jpg") 70% center / cover;
   margin: -8px -20px 0;
   border-radius: 0 0 35px 35px;
 }
-.horizon .flow-welcome-img {
-  height: 622px; background-image: linear-gradient(#0e183299,transparent 29%,#09163222 42%,#091632f7 93%), url("assets/about/harbor.jpg");
+.horizon .flow-seaside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 386px;
+  padding: 30px 27px 83px;
+  background-image: linear-gradient(#0d1c3999, transparent 32%, #08163333 55%, #081633ee 86%), url("assets/about/harbor.jpg");
 }
-.horizon .flow-welcome-img .flow-logo { top: 26px; left: 26px; background: none; padding: 0; }
+.horizon .flow-seaside .flow-logo { width: 124px; }
+.horizon .flow-seaside .flow-title { font-size: 34px; }
+.horizon .flow-credentials {
+  position: relative;
+  padding: 9px 23px 23px;
+  margin-top: -60px;
+  background: var(--panel);
+  border-radius: 24px;
+  box-shadow: 0 10px 28px -11px #08153031;
+}
+.horizon .flow-input { padding: 0 3px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+.horizon .flow-input + .flow-input { margin-top: 0; }
+.horizon .flow-assist { margin-bottom: 6px; }
+.horizon .flow-touch { border-radius: 50%; width: 54px; }
+.horizon .flow-discover { border: 0; margin-top: 20px; padding: 0; }
+.horizon .flow-discover button { flex-direction: column; gap: 7px; padding: 7px; }
+.horizon .flow-discover button svg:first-child { width: 25px; height: 25px; }
 .horizon .flow-authbar { color: white; height: 255px; align-items: flex-start; padding: 13px 16px; }
 .horizon .flow-authbar button { color: white; }
 .horizon .flow-authbar .flow-logo { margin-top: 6px; }
 .horizon .flow-screen-50 .flow-authbar { height: 381px; }
-.horizon .flow-intro { position: relative; padding: 0 7px; margin-top: -207px; }
-.horizon .flow-intro .flow-label { color: #f8dbab; }
-.horizon .flow-intro .flow-title { color: #fff; font-size: 36px; }
-.horizon .flow-intro p { color: #f5f6fa; margin-bottom: 31px; font-size: 19px; }
-.horizon .flow-intro .ui-action { background: #e4c897; color: #122043; min-height: 56px; }
-.horizon .flow-intro .flow-link { margin-top: 16px; }
 .horizon .flow-access, .horizon .flow-unlock, .horizon .flow-signout, .horizon .flow-complete {
   position: relative; background: var(--panel); border-radius: 24px; padding: 22px;
   margin: -48px 0 14px; box-shadow: 0 7px 23px #111d3811;
@@ -351,16 +482,15 @@
 .horizon .flow-guest-tip { background: transparent; border: 0; }
 .horizon .flow-code { gap: 5px; }
 .horizon .flow-code span { height: 52px; }
-.horizon .flow-road { position: relative; margin: -8px -20px 0; height: 151px; border-radius: 0; }
+.horizon .flow-road { position: relative; margin: -8px -20px 0; height: 130px; border-radius: 0; }
 .horizon .flow-road span {
-  position: absolute; inset: auto 0 0; padding: 35px 20px 0; font-size: 16px; color: #fff;
+  padding: 35px 20px 0; font-size: 18px;
   background: linear-gradient(transparent,#182751);
 }
 .horizon .flow-estimate { padding: 20px 20px 36px; margin: 0 0 -19px; border-radius: 23px 23px 0 0; }
 .horizon .flow-screen-33 .flow-estimate { padding-block: 6px 39px; margin: 0 -20px -29px; background: #182751; border-radius: 0 0 24px 24px; }
 .horizon .flow-screen-33 .flow-estimate .flow-label { float: right; width: 93px; padding-top: 9px; line-height: 1.4; text-align: right; }
 .horizon .flow-screen-33 .flow-estimate > span { color: #e4cb9f; }
-.horizon .flow-screen-33 > .flow-note { margin: 9px 0 0; text-align: center; }
 .horizon .flow-controls { position: relative; padding: 17px 20px; }
 .horizon .flow-screen-33 .flow-controls { padding-block: 12px; }
 .horizon .flow-steps {
@@ -371,16 +501,17 @@
 .horizon .flow-progress { margin-bottom: 0; }
 .horizon .flow-progress i { background: #ffffff50; }
 .horizon .flow-progress i.is-done { background: #f4d09a; }
-.horizon .flow-screen-37 .flow-steps { padding: 62px 20px 16px; margin-bottom: 12px; }
+.horizon .flow-screen-37 .flow-steps { padding: 48px 20px 16px; margin-bottom: 12px; }
 .horizon .flow-screen-37 .flow-progress { margin-bottom: 0; }
 .horizon .flow-screen-37 .flow-panel { padding-block: 9px; }
 .horizon .flow-fields { padding: 1px 16px 1px; background: var(--panel); border-radius: 22px; margin: 0 0 14px; }
 .horizon .flow-field { margin: 15px 0; }
 .horizon .flow-field > div { background: var(--bg); padding-block: 10px; border-radius: 12px; }
-.horizon .flow-screen-34 .flow-steps { margin-bottom: -14px; padding-bottom: 33px; }
-.horizon .flow-screen-34 .flow-fields { position: relative; }
-.horizon .flow-screen-35 .flow-steps { padding-top: 90px; }
-.horizon .flow-screen-35 .flow-range { margin-bottom: 4px; }
+.horizon .flow-screen-34 .flow-steps { margin-bottom: -14px; padding: 78px 20px 33px; }
+.horizon .flow-screen-34 .flow-plan { position: relative; background: var(--panel); }
+.horizon .flow-screen-35 .flow-steps { padding-top: 65px; }
+.horizon .flow-screen-35 .flow-panel { padding-block: 8px; }
+.horizon .flow-screen-36 .flow-estimate { margin-bottom: -18px; }
 .horizon .flow-success-art, .horizon .flow-exit-art {
   height: 239px; margin: -8px -20px 0; background: url("assets/about/coupe.png") center / cover; border-radius: 0 0 28px 28px;
 }
@@ -475,17 +606,39 @@
 .prism .flow-tiles button { background: var(--panel); border: 1px solid var(--line); }
 .prism .flow-tiles button:first-child { background: var(--flow-ice); border-color: transparent; }
 .prism .flow-tiles button svg:first-child { color: var(--flow-blue); }
-.prism .flow-entry .flow-logo { margin: 15px 0 32px; }
-.prism .flow-entry .flow-title { font-size: 37px; letter-spacing: -1.65px; }
-.prism .flow-entry p { font-size: 19px; margin-top: 8px; }
-.prism .flow-entry-art {
-  position: relative; height: 285px; margin: 25px 0 23px;
-  background: url("assets/about/towers.jpg") center / cover; border-radius: 12px; overflow: hidden;
+.prism .flow-landing .flow-logo { margin: 10px 0 25px; width: 103px; }
+.prism .flow-prism-head {
+  position: relative;
+  min-height: 182px;
+  overflow: hidden;
+  background: var(--flow-ice);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  padding-left: 20px;
 }
-.prism .flow-entry-art i { position: absolute; bottom: 0; right: 0; height: 76px; width: 76px; background: var(--flow-sky); }
-.prism .flow-entry-art i:nth-child(2) { right: 76px; background: #182751d9; border-top-left-radius: 100%; }
-.prism .flow-entry-art i:nth-child(3) { bottom: 76px; background: #f2d7aa; border-top-left-radius: 100%; }
-.prism .flow-entry .flow-tiles { margin-top: 10px; }
+.prism .flow-prism-head .flow-title { font-size: 37px; line-height: 1.08; letter-spacing: -1.65px; margin-bottom: 0; }
+.prism .flow-entry-art {
+  position: absolute; inset: 0 0 0 49%; background: url("assets/about/towers.jpg") 66% center / cover;
+  clip-path: polygon(19% 0,100% 0,100% 100%,0 100%);
+}
+.prism .flow-entry-art i { position: absolute; bottom: 0; right: 0; height: 42px; width: 42px; background: var(--flow-sky); }
+.prism .flow-entry-art i:nth-child(2) { right: 42px; background: #182751d9; border-top-left-radius: 100%; }
+.prism .flow-entry-art i:nth-child(3) { bottom: 42px; background: #f2d7aa; border-top-left-radius: 100%; }
+.prism .flow-landing .flow-input { border: 0; padding: 0 18px; }
+.prism .flow-input svg:first-child { color: var(--flow-blue); }
+.prism .flow-touch { background: var(--flow-ice); color: var(--flow-blue); }
+.prism .flow-landing .ui-title { margin-top: 31px; font-size: 18px; }
+.prism .flow-discover { margin-top: 0; padding: 0; border-top: 0; }
+.prism .flow-discover button {
+  position: relative; flex: 1; height: 109px; padding: 13px; gap: 8px;
+  justify-content: flex-start; align-items: flex-end; border: 0; border-radius: 11px;
+  font: 700 14px/1.4 var(--heading); color: #fff;
+  background: linear-gradient(transparent 10%,#081631e8), url("assets/about/advisor.jpg") center / cover;
+}
+.prism .flow-discover button + button { background-image: linear-gradient(transparent 10%,#081631e8),url("assets/about/coupe.png"); }
+.prism .flow-discover svg:first-child { display: none; }
+.prism .flow-discover svg:last-child { display: block; position: absolute; right: 12px; bottom: 15px; }
 .prism .flow-entry-actions { display: grid; grid-template-columns: 1.25fr 1fr; gap: 9px; margin-top: 25px; }
 .prism .flow-entry-actions > .flow-link {
   margin: 0; width: 100%; background: var(--panel); color: var(--ink);
@@ -569,21 +722,21 @@
 .prism .flow-share b { color: var(--ink); font-size: 21px; }
 .prism .flow-calculator .flow-controls { padding-block: 15px 0; }
 .prism .flow-screen-33 .flow-lead { margin: 5px 0 16px; }
-.prism .flow-screen-33 .flow-pair { margin-bottom: 11px; }
 .prism .flow-screen-33 .flow-estimate { padding-block: 4px 18px; }
-.prism .flow-screen-33 > .flow-note { margin: 9px 0 0; text-align: center; }
 .prism .flow-range span span { font-size: 16px; }
-.prism .flow-range input { accent-color: var(--flow-blue); }
+.prism .flow-screen-33 .flow-range { margin-bottom: 15px; }
+.prism .flow-range input { --rail: var(--flow-blue); }
 .prism .flow-fields { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin: 12px 0 20px; }
-.prism .flow-fields > p, .prism .flow-screen-34 .flow-field:nth-child(-n+3) { grid-column: span 2; }
-.prism .flow-fields > p { margin: 0 0 8px; }
+.prism .flow-screen-34 .flow-field:nth-child(-n+2) { grid-column: span 2; }
 .prism .flow-fields .flow-field { background: var(--panel); padding: 14px; margin: 0; border-radius: 11px; }
 .prism .flow-fields .flow-field > div { border: 0; padding: 4px 0 0; font-size: 16px; }
 .prism .flow-fields .flow-field svg { color: var(--flow-blue); }
 .prism .flow-screen-35 .flow-field > div { font: 700 15px var(--heading); }
 .prism .flow-screen-35 .flow-field:last-child svg { display: none; }
-.prism .flow-screen-35 .flow-pair, .prism .flow-dates .flow-pair { padding: 18px 14px; background: var(--flow-ice); border-radius: 10px; }
-.prism .flow-screen-35 .flow-pair b { font-size: 22px; }
+.prism .flow-dates .flow-pair { padding: 18px 14px; background: var(--flow-ice); border-radius: 10px; }
+.prism .flow-plan { background: var(--flow-ice); border: 0; }
+.prism .flow-screen-35 .flow-pair { padding: 15px 5px; }
+.prism .flow-screen-37 .flow-meter { margin-bottom: 9px; }
 .prism .flow-screen-37 .flow-panel { padding: 12px 2px 8px; margin-bottom: 7px; }
 .prism .flow-screen-37 .flow-edit strong { font-size: 17px; }
 .prism .flow-screen-37 .flow-panel > .flow-pair:not(.flow-edit) {

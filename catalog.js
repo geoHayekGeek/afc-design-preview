@@ -1,13 +1,13 @@
 const screens = [
-  '', 'Welcome', 'Sign in', 'Enter your email code', 'Client home', 'Portfolio', 'Your accounts',
+  '', 'Sign in', 'Sign-in help', 'Enter your email code', 'Client home', 'Portfolio', 'Your accounts',
   'Hidden balances', 'Portfolio breakdown', 'Holdings', 'Filter & sort', 'Holding details',
-  'Asset allocation', 'Portfolio statement', 'Exposure & cash', 'Explore AFC', 'Services',
+  'Asset allocation', 'Portfolio valuation', 'Exposure & cash', 'Explore AFC', 'Services',
   'Our services', 'Online trading', 'Insights', 'Advisory Desk', 'Economic sectors', 'Articles',
   'About AFC', 'Who we are', 'Our history', 'Why AFC', 'Senior management', 'Corporate governance',
   'Careers', 'Support', 'Frequently asked questions', 'Contact AFC', 'Car Financing', 'Your details',
-  'Income and vehicle', 'Loan term', 'Review and consent', 'Application received', 'Ask AFC',
+  'Income and vehicle', 'Financing summary', 'Review and consent', 'Application received', 'Ask AFC',
   'Ask AFC', 'Answer source', 'Ask AFC', 'Notifications', 'Notification details',
-  'Notification preferences', 'Profile', 'Account settings', 'Value history', 'Statements',
+  'Notification preferences', 'Profile', 'Account settings', 'Performance', 'Latest valuation',
   'Biometric unlock', 'Article', 'Your advisor', 'Service details', 'Ask AFC', 'Sign out',
   'Incorrect code', 'Guest profile', 'Your investments', 'Margin call', 'Portfolio unavailable'
 ];

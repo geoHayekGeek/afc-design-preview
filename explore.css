@@ -27,6 +27,11 @@
 .ed-desk {padding:17px 17px 8px}
 .ed-desk strong {margin-bottom:6px}
 .ed-desk button {font:17px/1.2 var(--body); min-height:42px; gap:12px}
+.ed-contact-options {padding:16px 16px 4px; border-radius:var(--radius); background:var(--panel); border:1px solid var(--line)}
+.ed-email {display:flex; justify-content:center; align-items:center; gap:10px; width:100%; min-height:53px; border-bottom:1px solid var(--line)}
+.ed-email svg {color:var(--accent)}
+.ed-contact-options .ed-external {justify-content:center; min-height:47px}
+.ed-contact-options+p {margin-block:18px}
 .ed-platform {padding:20px 18px 9px}
 .ed-platform .ed-mark {float:left; margin:0 12px 5px 0}
 .ed-platform>strong {font-size:19px; line-height:38px}
@@ -34,6 +39,7 @@
 .ed-platform .ed-external {border-top:1px solid var(--line); margin-top:13px; padding-top:6px; justify-content:space-between}
 .ed-view .ed-note {font-size:15px}
 .ed-search {display:flex; gap:9px; align-items:center; background:var(--panel); color:var(--sub); border:1px solid var(--line); border-radius:var(--radius); padding:0 14px; height:49px; margin-bottom:16px}
+.ed-search-launch {width:100%; font:17px var(--body)}
 .ed-search input {flex:1; min-width:0; font:17px var(--body); background:none; border:none; color:var(--ink); align-self:stretch}
 .ed-search input::placeholder {color:var(--sub); opacity:1}
 .ed-search:focus-within {outline:2px solid var(--gold)}
@@ -103,14 +109,16 @@
 
 /* Classic keeps a short photographic masthead above inset, bordered groups. */
 .classic .ed-feature {min-height:165px}
-.classic .ed-view-15 .ed-feature {min-height:152px; margin-bottom:12px}
+.classic .ed-view-15 .ed-feature {min-height:166px; margin-bottom:16px}
 .classic .ed-view-15 .ed-row {padding-block:11px}
 .classic .ed-facts {border-radius:var(--radius); padding:0 16px; background:var(--panel); border:1px solid var(--line)}
 .classic .ed-facts>div:first-child {border-top:none}
 .classic .ed-view-29 .ed-feature {min-height:233px}
 .classic .ed-view-32 .ed-strip {height:98px; margin:0 0 10px}
-.classic .ed-view-30 .ed-feature {min-height:130px}
+.classic .ed-view-30 .ed-feature {min-height:148px}
+.classic .ed-view-52 .ed-feature {min-height:208px}
 .classic .ed-view-17 .ed-row {padding-block:10px}
+.classic .ed-view-19 .ed-row {padding-block:11px}
 .classic .ed-view-18 .ed-strip {height:85px}
 .classic .ed-view-18 .ed-platform {padding-block:15px 5px}
 .classic .ed-view-25 figure img {height:140px}
@@ -120,7 +128,7 @@
 
 .horizon .ed-view {--ed-blue:var(--accent)}
 .horizon .ed-feature {margin:-8px -20px 24px; width:calc(100% + 40px); min-height:256px; padding:26px 22px; border-radius:0 0 30px 30px}
-.horizon .ed-discover .ed-feature, .horizon .ed-view-16 .ed-feature:last-of-type {width:100%; min-height:182px; margin:0 0 18px; border-radius:var(--radius)}
+.horizon .ed-discover .ed-feature {width:100%; min-height:203px; margin:0 0 18px; border-radius:var(--radius)}
 .horizon .ed-feature .ed-caption strong {font-size:29px; line-height:1.1; letter-spacing:-1.03px; text-wrap:balance}
 .horizon .ed-feature .ed-meta {margin-bottom:10px; color:#f8dfb0}
 .horizon .ed-caption::before {content:""; display:block; width:34px; height:2px; background:#deb878; margin-bottom:11px}
@@ -149,17 +157,18 @@
 .horizon .ed-questions details {padding:16px}
 .horizon .ed-questions details[open] {background:var(--soft); border-radius:var(--radius); border:none; padding-bottom:10px}
 .horizon .ed-questions details[open]+details {border:none}
-.horizon .ed-view-16 .ed-feature:first-of-type {min-height:210px}
-.horizon .ed-view-17 .ed-feature, .horizon .ed-view-18 .ed-feature, .horizon .ed-view-28 .ed-feature, .horizon .ed-view-31 .ed-feature {min-height:190px}
-.horizon .ed-view-17 .ed-row, .horizon .ed-view-52 .ed-row {padding-block:11px}
+.horizon .ed-view-16 .ed-feature {min-height:248px}
+.horizon .ed-view-17 .ed-feature, .horizon .ed-view-18 .ed-feature, .horizon .ed-view-28 .ed-feature {min-height:190px}
+.horizon .ed-view-31 .ed-feature {min-height:150px; margin-bottom:16px; padding-block:20px}
+.horizon .ed-view-17 .ed-row, .horizon .ed-view-52 .ed-row, .horizon .ed-view-19 .ed-row {padding-block:11px}
 .horizon .ed-view-20 .ed-feature {min-height:205px}
 .horizon .ed-view-22 .ed-feature {min-height:210px}
 .horizon .ed-view-22 .ed-covers img {height:108px}
 .horizon .ed-view-29 .ed-feature {min-height:310px}
-.horizon .ed-view-29 .ed-external, .horizon .ed-view-52>.ed-external {
+.horizon .ed-view-29 .ed-external {
   padding:13px 18px; border-radius:26px; background:var(--action); color:var(--actiontext); width:max-content; margin-bottom:16px
 }
-.horizon .ed-view-29 .ed-external svg, .horizon .ed-view-52>.ed-external svg {color:inherit}
+.horizon .ed-view-29 .ed-external svg {color:inherit}
 .horizon .ed-view-32 .ed-list {margin-bottom:16px}
 .horizon .ed-links button {background:none; gap:9px}
 .horizon .ed-links svg {width:46px; height:46px; background:var(--soft); border-radius:50%; padding:11px}
@@ -172,6 +181,8 @@
 .horizon .ed-feature+.ed-desk {margin:-51px 0 15px}
 .horizon .ed-desk strong {font-size:18px}
 .horizon .ed-view-32 .ed-feature, .horizon .ed-view-52 .ed-feature {padding-bottom:54px}
+.horizon .ed-view-52 .ed-feature {min-height:282px}
+.horizon .ed-contact-options {position:relative; margin-top:-51px; box-shadow:0 7px 19px #1519320a}
 .horizon .ed-view-24>p {font-size:20px; line-height:1.36; color:var(--ink)}
 .horizon .ed-view-18 .ed-platform {background:none; border-radius:0; border:0; border-bottom:1px solid var(--line); padding:0 0 10px}
 .horizon .ed-platform .ed-external {border-top:none; padding-top:0; margin:0; color:var(--accent)}
@@ -224,14 +235,20 @@
 .prism .ed-timeline b {margin:0; color:var(--ed-blue)}
 .prism .ed-timeline p {margin:0; grid-column:2; font-size:16px}
 .prism .ed-view-16 .ed-tiles img, .prism .ed-view-17 .ed-tiles img {height:141px}
+.prism .ed-view-19 .ed-list {margin-bottom:0}
+.prism .ed-view-19 .ed-row {padding-block:12px}
 .prism .ed-view-29 .ed-strip {height:219px}
 .prism .ed-view-26 .ed-tiles img {height:120px}
 .prism .ed-desk {display:grid;grid-template-columns:115px 1fr; gap:0 12px;align-items:center;padding:9px 0}
 .prism .ed-desk strong {grid-row:1/3; margin:0; font-size:15px}
 .prism .ed-desk button {font-size:16px; min-height:40px}
 .prism .ed-sectorlist .ed-story {padding:16px; background:var(--panel); border:none; margin-bottom:11px; border-radius:var(--radius)}
-.prism .ed-view-52 .ed-desk {background:var(--panel); padding:12px; border-radius:var(--radius)}
-.prism .ed-view-52 .ed-desk strong {font-size:14px}
+.prism .ed-contact-options {border:none; background:none; padding:0}
+.prism .ed-contact-options .ed-phone {margin-bottom:10px}
+.prism .ed-contact-options .ed-email {background:var(--panel); border:0; border-radius:var(--radius); color:var(--ed-blue)}
+.prism .ed-email svg {color:inherit}
+.prism .ed-view-52 .ed-feature {min-height:187px}
+.prism .ed-view-52 .ed-feature img {width:148px}
 .prism .ed-view-52 .ed-external {color:var(--ed-blue)}
 .prism .ed-reader p:first-of-type {padding:16px; background:var(--ed-tint); border-radius:var(--radius); font-size:17px}
 .prism .ed-reader .ed-feature img {height:auto; border-radius:0; margin:0}
